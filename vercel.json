@@ -1,1 +1,21 @@
-
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/nflx", "destination": "/p.html" },
+    { "source": "/NFLX", "destination": "/p.html" },
+    { "source": "/spt", "destination": "/p.html" },
+    { "source": "/Spt", "destination": "/p.html" },
+    { "source": "/te-od", "destination": "/p.html" },
+    { "source": "/Te-od", "destination": "/p.html" },
+    { "source": "/show1001", "destination": "/p.html" },
+    { "source": "/Show1001", "destination": "/p.html" },
+    { "source": "/gm-ni", "destination": "/p.html" },
+    { "source": "/Gm-ni", "destination": "/p.html" },
+    { "source": "/neo", "destination": "/p.html" },
+    { "source": "/Neo", "destination": "/p.html" },
+    { "source": "/prm-v", "destination": "/p.html" },
+    { "source": "/PRM-V", "destination": "/p.html" },
+    { "source": "/sh-vip", "destination": "/p.html" },
+    { "source": "/Sh-vip", "destination": "/p.html" }
+  ]
+}
