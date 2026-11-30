@@ -502,6 +502,37 @@ main.wrap{position:relative;z-index:1}
   if(LOGOS[slug])lg.innerHTML=LOGOS[slug];
 })();
 </script>
+  <style>
+.cross-card{min-width:144px!important;padding:14px 11px!important;border-radius:16px!important;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s ease}
+.cross-card:active{transform:scale(.96)}
+.cross-logo{width:54px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;direction:ltr;overflow:hidden}
+.cross-logo svg{width:46px;height:auto}
+.cross-name{font-size:13px!important;font-weight:900!important;margin:0!important}
+.cross-from{font-size:10.5px;color:var(--mt)}
+.cross-price{font-size:14px!important;font-weight:900!important;color:#34d399!important;direction:ltr}
+</style>
+<script>
+(function(){
+  const mini={
+    "nflx":`<svg viewBox="0 0 140 60"><defs><path id="mNf" d="M10,40 Q70,32 130,40"/></defs><text fill="#e50914" font-family="Arial Black,sans-serif" font-weight="900" font-size="28"><textPath href="#mNf" startOffset="50%" text-anchor="middle">NETFLIX</textPath></text></svg>`,
+    "spt":`<svg viewBox="0 0 64 64" style="width:28px"><circle cx="32" cy="32" r="28" fill="#1db954"/><path d="M19 25c9-3 20-2 27 2M21 34c7-2 16-1 22 2M23 42c6-1 13-1 18 2" stroke="#07130c" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+    "te-od":`<span style="color:#fff;font-size:16px;letter-spacing:1px">TOD</span>`,
+    "show1001":`<span style="color:#f59e0b;font-size:12px">SHOWFLIX</span>`,
+    "gm-ni":`<svg viewBox="0 0 48 48" style="width:26px"><path d="M24 4c1 11 9 19 20 20-11 1-19 9-20 20-1-11-9-19-20-20 11-1 19-9 20-20z" fill="#38bdf8"/></svg>`,
+    "neo":`<span style="color:#22d3ee;font-size:14px">NEO 4K</span>`,
+    "prm-v":`<span style="color:#00a8e1;font-size:13px">prime</span>`,
+    "sh-vip":`<span style="color:#34d399;font-size:12px">SHAHID</span>`
+  };
+  document.querySelectorAll(".cross-card").forEach(c=>{
+    const k=(c.getAttribute("href")||"").replace("/","");
+    const pr=PRODUCTS[k];if(!pr)return;
+    const minP=Math.min(...pr.variants.flatMap(v=>v.plans.map(x=>x.price)));
+    c.style.background=`linear-gradient(160deg,${pr.accent}20,rgba(16,20,38,.96))`;
+    c.style.borderColor=`${pr.accent}44`;
+    c.innerHTML=`<div class="cross-logo" style="background:${pr.accent}1a;border:1px solid ${pr.accent}44">${mini[k]||pr.code}</div><div class="cross-name">${pr.name.split(" ")[0]}</div><div class="cross-from">ابتداءً من</div><div class="cross-price">${fmt(minP)}</div>`;
+  });
+})();
+</script>
 </body>
   <style>
 .c-band{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
