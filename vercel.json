@@ -1,5 +1,4 @@
 {
-  "cleanUrls": true,
   "rewrites": [
     { "source": "/nflx", "destination": "/p.html" },
     { "source": "/NFLX", "destination": "/p.html" },
