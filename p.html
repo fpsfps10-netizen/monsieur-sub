@@ -468,11 +468,400 @@
           }
         ]
       },
-      "spt": {
+"spt": {
         code: "SPT",
         name: "Spotify Premium",
         subtitle: "موسيقى بدون إعلانات مع تحميل أوفلاين على حسابك الشخصي.",
         accent: "#1db954",
         features: [
           "تفعيل على حسابك الشخصي بدون فقدان القوائم",
-   
+          "استماع بدون إعلانات + تحميل أوفلاين",
+          "جودة صوت عالية جداً",
+          "ضمان كامل طوال مدة الاشتراك"
+        ],
+        variants: [
+          {
+            id: "individual", label: "حساب فردي Premium",
+            plans: [
+              { label: "3 أشهر", days: 90, price: 3500, tag: "الأكثر طلباً" },
+              { label: "6 أشهر", days: 180, price: 5500, tag: "أفضل توفير" }
+            ]
+          }
+        ]
+      },
+      "te-od": {
+        code: "TE-OD",
+        name: "TOD TV الرياضي والترفيهي",
+        subtitle: "تابع دوري أبطال أوروبا، الدوريات الكبرى، وأقوى الأفلام بجودة Full HD.",
+        accent: "#8b5cf6",
+        features: [
+          "بث مباشر لقنوات الرياضة والبطولات الكبرى",
+          "جودة Full HD ثابتة بدون تقطيع",
+          "يعمل على التلفاز والهاتف والحاسوب",
+          "ضمان كامل طوال مدة الاشتراك"
+        ],
+        variants: [
+          {
+            id: "screen", label: "شاشة Full HD",
+            plans: [
+              { label: "3 أشهر", days: 90, price: 2500 },
+              { label: "6 أشهر", days: 180, price: 4500, tag: "الأكثر طلباً" },
+              { label: "سنة كاملة", days: 365, price: 8500, tag: "أفضل توفير" }
+            ]
+          },
+          {
+            id: "full", label: "حساب كامل Full HD",
+            plans: [
+              { label: "3 أشهر", days: 90, price: 4500 },
+              { label: "6 أشهر", days: 180, price: 8500, tag: "الأكثر طلباً" },
+              { label: "سنة كاملة", days: 365, price: 13000, tag: "أفضل توفير" }
+            ]
+          }
+        ]
+      },
+      "show1001": {
+        code: "SHOW1001",
+        name: "Showflix 1001",
+        subtitle: "مكتبة ضخمة من أحدث الأفلام، المسلسلات، والأنمي المترجم.",
+        accent: "#f59e0b",
+        features: [
+          "أحدث الأفلام والمسلسلات والأنمي المترجم",
+          "تجربة 24 ساعة بـ 100 دج فقط (بدون رسوم فليكسي)",
+          "تطبيق سريع وسهل على الهاتف والتلفاز",
+          "تفعيل فوري ودعم فني متواصل"
+        ],
+        variants: [
+          {
+            id: "std", label: "اشتراك Showflix",
+            plans: [
+              { label: "تجربة 24 ساعة", days: 1, price: 100, noFlexyFee: true, tag: "جرّب أولاً" },
+              { label: "شهر واحد", days: 30, price: 850 },
+              { label: "3 أشهر", days: 90, price: 1850, tag: "الأكثر طلباً" },
+              { label: "سنة كاملة", days: 365, price: 4500, tag: "أفضل توفير" }
+            ]
+          }
+        ]
+      },
+      "gm-ni": {
+        code: "GM-NI",
+        name: "Gemini Plus",
+        subtitle: "استفد من أحدث قدرات الذكاء الاصطناعي من Google للدراسة والعمل.",
+        accent: "#38bdf8",
+        features: [
+          "وصول لأقوى نماذج الذكاء الاصطناعي",
+          "سرعة عالية وأدوات متقدمة للكتابة والبرمجة",
+          "تفعيل رسمي ومضمون",
+          "دعم فني طوال مدة الاشتراك"
+        ],
+        variants: [
+          {
+            id: "plus", label: "باقة 6 أشهر",
+            plans: [
+              { label: "6 أشهر", days: 180, price: 1900, tag: "عرض مميز" }
+            ]
+          }
+        ]
+      },
+      "neo": {
+        code: "NEO",
+        name: "IPTV Neo 4K Pro",
+        subtitle: "آلاف القنوات الرياضية والترفيهية العالمية + مكتبة VOD ضخمة بجودة 4K.",
+        accent: "#06b6d4",
+        features: [
+          "قنوات رياضية وترفيهية عالمية بدون تقطيع",
+          "مكتبة أفلام ومسلسلات محدثة يومياً",
+          "يعمل على Smart TV، TV Box، الهاتف والحاسوب",
+          "دعم فني للمساعدة في التثبيت خطوة بخطوة"
+        ],
+        variants: [
+          {
+            id: "neo", label: "اشتراك Neo 4K Pro",
+            plans: [
+              { label: "شهر واحد", days: 30, price: 1000 },
+              { label: "3 أشهر", days: 90, price: 2000 },
+              { label: "6 أشهر", days: 180, price: 3000, tag: "الأكثر طلباً" },
+              { label: "سنة كاملة", days: 365, price: 4200, tag: "أفضل توفير" }
+            ]
+          }
+        ]
+      },
+      "prm-v": {
+        code: "PRM-V",
+        name: "Prime Video",
+        subtitle: "مسلسلات وأفلام Prime Originals الحصرية بجودة 4K وترجمة عربية.",
+        accent: "#00a8e1",
+        features: [
+          "أعمال حصرية وأفلام عالمية بجودة 4K HDR",
+          "ترجمة عربية كاملة",
+          "يعمل على التلفاز والهاتف والحاسوب",
+          "ضمان كامل طوال مدة الاشتراك"
+        ],
+        variants: [
+          {
+            id: "std", label: "اشتراك Prime Video",
+            plans: [
+              { label: "شهر واحد", days: 30, price: 500 },
+              { label: "3 أشهر", days: 90, price: 1200, tag: "الأكثر طلباً" },
+              { label: "6 أشهر", days: 180, price: 2200 },
+              { label: "سنة كاملة", days: 365, price: 4000, tag: "أفضل توفير" }
+            ]
+          }
+        ]
+      },
+      "sh-vip": {
+        code: "SH-VIP",
+        name: "Shahid VIP",
+        subtitle: "أقوى المسلسلات والأفلام العربية الحصرية بدون إعلانات.",
+        accent: "#10b981",
+        features: [
+          "مسلسلات وأفلام عربية حصرية قبل العرض",
+          "مشاهدة بدون فواصل إعلانية وبجودة عالية",
+          "يعمل على التلفاز والهاتف والحاسوب",
+          "ضمان كامل طوال مدة الاشتراك"
+        ],
+        variants: [
+          {
+            id: "vip", label: "باقة VIP",
+            plans: [
+              { label: "شهر واحد", days: 30, price: 700 },
+              { label: "3 أشهر", days: 90, price: 1800, tag: "الأكثر طلباً" },
+              { label: "6 أشهر", days: 180, price: 3200 },
+              { label: "سنة كاملة", days: 365, price: 5500, tag: "أفضل توفير" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const PAY_LABELS = {
+      baridimob: "BaridiMob",
+      ccp: "CCP",
+      cib: "CIB / EDAHABIA",
+      flexy: "Flexy",
+      visa: "Visa / Mastercard",
+      usdt: "USDT"
+    };
+
+    const qs = new URLSearchParams(location.search);
+    const pathSlug = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "");
+    const slug = (qs.get("s") || pathSlug || "nflx").toLowerCase();
+    const product = PRODUCTS[slug] || PRODUCTS["nflx"];
+
+    const state = {
+      variantIdx: 0,
+      planIdx: 0,
+      screens: 1,
+      payment: "baridimob"
+    };
+
+    document.title = `Monsieur Sub — ${product.code}`;
+    document.documentElement.style.setProperty("--accent", product.accent);
+    document.getElementById("pCode").textContent = product.code;
+    document.getElementById("pTitle").textContent = product.name;
+    document.getElementById("pSub").textContent = product.subtitle;
+    document.getElementById("stickyCode").textContent = product.code;
+    document.getElementById("pFeatures").innerHTML = product.features.map(f => `<li>${f}</li>`).join("");
+
+    if (product.hasScreens) {
+      document.getElementById("screensWrap").style.display = "block";
+    }
+
+    if (typeof fbq === "function") {
+      fbq("track", "ViewContent", {
+        content_name: product.code,
+        content_ids: [slug],
+        content_type: "product",
+        currency: "DZD"
+      });
+    }
+
+    function fmt(n) { return Number(n).toLocaleString("en-US") + " DA"; }
+    function getVariant() { return product.variants[state.variantIdx]; }
+    function getPlan() { return getVariant().plans[state.planIdx] || getVariant().plans[0]; }
+
+    function renderVariants() {
+      const wrap = document.getElementById("variantTabs");
+      if (product.variants.length <= 1) { wrap.style.display = "none"; return; }
+      wrap.style.display = "grid";
+      wrap.innerHTML = product.variants.map((v, i) => `
+        <button type="button" class="seg-btn ${i === state.variantIdx ? "active" : ""}" data-v="${i}">${v.label}</button>
+      `).join("");
+      wrap.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.variantIdx = Number(btn.dataset.v);
+          state.planIdx = 0;
+          renderVariants();
+          renderPlans();
+          updateTotals();
+        };
+      });
+    }
+
+    function renderPlans() {
+      const grid = document.getElementById("plansGrid");
+      const plans = getVariant().plans;
+      grid.innerHTML = plans.map((p, i) => {
+        const mult = product.hasScreens ? state.screens : 1;
+        const pTotal = p.price * mult;
+        const perDay = Math.max(1, Math.round(pTotal / p.days));
+        return `
+          <button type="button" class="plan-btn ${i === state.planIdx ? "active" : ""}" data-p="${i}">
+            ${p.tag ? `<span class="plan-tag">${p.tag}</span>` : ""}
+            <span class="plan-dur">${p.label}</span>
+            <span class="plan-price">${fmt(pTotal)}</span>
+            <span class="plan-sub">≈ ${perDay} DA / يومياً</span>
+          </button>
+        `;
+      }).join("");
+      grid.querySelectorAll(".plan-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.planIdx = Number(btn.dataset.p);
+          renderPlans();
+          updateTotals();
+        };
+      });
+    }
+
+    function updateTotals() {
+      const v = getVariant();
+      const p = getPlan();
+      const mult = product.hasScreens ? state.screens : 1;
+      const base = p.price * mult;
+      const isFlexy = state.payment === "flexy";
+      const fee = (isFlexy && !p.noFlexyFee) ? Math.round(base * 0.2) : 0;
+      const total = base + fee;
+      const perDay = Math.max(1, Math.round(base / p.days));
+
+      document.getElementById("dailyPill").textContent = `${perDay} DA / يومياً`;
+      document.getElementById("flexyLabel").textContent = p.noFlexyFee ? "بدون رسوم للتجربة" : "+20% رسوم";
+      document.getElementById("sumService").textContent = product.name + (product.variants.length > 1 ? ` (${v.label})` : "");
+      document.getElementById("sumPlan").textContent = p.label + (product.hasScreens ? ` × ${state.screens} شاشة` : "");
+      document.getElementById("sumFeeRow").style.display = fee > 0 ? "flex" : "none";
+      document.getElementById("sumFee").textContent = fmt(fee);
+      document.getElementById("sumTotal").textContent = fmt(total);
+      document.getElementById("stickyPrice").textContent = fmt(total);
+    }
+
+    document.querySelectorAll("#screensRow .scr-btn").forEach(btn => {
+      btn.onclick = () => {
+        state.screens = Number(btn.dataset.scr);
+        document.querySelectorAll("#screensRow .scr-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderPlans();
+        updateTotals();
+      };
+    });
+
+    document.querySelectorAll("#payGrid .pay-btn").forEach(btn => {
+      btn.onclick = () => {
+        state.payment = btn.dataset.pay;
+        document.querySelectorAll("#payGrid .pay-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("ripBox").classList.toggle("show", state.payment === "baridimob");
+        updateTotals();
+      };
+    });
+
+    document.getElementById("copyRipBtn").onclick = async function () {
+      try { await navigator.clipboard.writeText(RIP_NUM); } catch {}
+      this.textContent = "تم النسخ ✓";
+      setTimeout(() => { this.textContent = "نسخ RIP"; }, 1800);
+    };
+
+    const dzHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Algiers", hour: "2-digit", hour12: false }).format(new Date()));
+    if (dzHour >= 0 && dzHour < 3) document.getElementById("nightNote").classList.add("show");
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("monsieurSubCustomerV1") || "{}");
+      if (saved.name) document.getElementById("custName").value = saved.name;
+      if (saved.phone) document.getElementById("custPhone").value = saved.phone;
+    } catch {}
+
+    const proofStrip = document.getElementById("proofStrip");
+    for (let i = 1; i <= 9; i++) {
+      const img = document.createElement("img");
+      img.src = `/comments/${i}.jpg`;
+      img.alt = `رأي زبون ${i}`;
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      proofStrip.appendChild(img);
+    }
+
+    document.getElementById("stickyCta").onclick = () => {
+      const formEl = document.getElementById("order-form");
+      formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => document.getElementById("custName").focus({ preventScroll: true }), 450);
+    };
+
+    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري تجهيز طلبك...";
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+
+      try { localStorage.setItem("monsieurSubCustomerV1", JSON.stringify({ name, phone })); } catch {}
+
+      const v = getVariant();
+      const p = getPlan();
+      const mult = product.hasScreens ? state.screens : 1;
+      const base = p.price * mult;
+      const fee = (state.payment === "flexy" && !p.noFlexyFee) ? Math.round(base * 0.2) : 0;
+      const total = base + fee;
+
+      const orderCode = "MS-" + String(Date.now()).slice(-6) + "-" + Math.floor(1000 + Math.random() * 9000);
+      const itemDesc = `${product.name}${product.variants.length > 1 ? " - " + v.label : ""} | ${p.label}${product.hasScreens ? " × " + state.screens + " شاشة" : ""}`;
+      const payLabel = PAY_LABELS[state.payment] || state.payment;
+
+      if (typeof fbq === "function") {
+        fbq("track", "Lead", { content_name: product.code, value: total, currency: "DZD" });
+      }
+
+      try {
+        await Promise.race([
+          fetch("/api/notify-telegram", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderCode,
+              customerName: name,
+              customerPhone: phone,
+              paymentMethod: payLabel,
+              total,
+              note,
+              source: `landing:${product.code}`,
+              items: [{ name: itemDesc, qty: 1, price: total }]
+            })
+          }),
+          new Promise(res => setTimeout(res, 1800))
+        ]);
+      } catch {}
+
+      const msg = [
+        `سلام عليكم، أريد تأكيد طلبي من Monsieur Sub:`,
+        `🔖 رقم الطلب: ${orderCode}`,
+        `📦 الخدمة: ${itemDesc}`,
+        `💳 طريقة الدفع: ${payLabel}`,
+        `💰 المجموع: ${fmt(total)}`,
+        `👤 الاسم: ${name}`,
+        `📱 الهاتف: ${phone}`,
+        note ? `📝 ملاحظة: ${note}` : ""
+      ].filter(Boolean).join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("confirmCode").textContent = orderCode;
+      document.getElementById("waFallback").href = waUrl;
+      document.getElementById("confirmBox").classList.add("show");
+
+      btn.disabled = false;
+      btn.textContent = "تأكيد الطلب عبر واتساب ←";
+      window.location.href = waUrl;
+    });
+
+    renderVariants();
+    renderPlans();
+    updateTotals();
+  </script>
+</body>
+</html>
