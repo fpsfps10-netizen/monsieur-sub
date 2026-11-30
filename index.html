@@ -3904,6 +3904,80 @@ if (tabs && !document.getElementById("adminCommentsTab")) {
     if (e.target.closest("[data-admin-tab]")) tabBtn.classList.remove("active");
   });
 }
+  /* الروابط المختصرة لجميع الخدمات */
+(function(){
+  const slugToMatch = {
+    "nflx": ["netflix"],
+    "spt": ["spotify"],
+    "te-od": ["tod"],
+    "show1001": ["showflix"],
+    "gm-ni": ["gemini"],
+    "neo": ["iptv-neo", "neo"],
+    "prm-v": ["prime"],
+    "sh-vip": ["shahid"]
+  };
+  const idToSlug = {
+    "netflix": "nflx",
+    "spotify": "spt",
+    "tod": "te-od",
+    "showflix": "show1001",
+    "gemini": "gm-ni",
+    "iptv-neo": "neo"
+  };
+
+  function findCardBySlug(slug) {
+    const keys = slugToMatch[slug.toLowerCase()];
+    if (!keys) return null;
+    for (const k of keys) {
+      const exact = document.getElementById("service-" + k);
+      if (exact) return exact;
+    }
+    return Array.from(document.querySelectorAll(".service-card")).find(el => {
+      const txt = (el.id + " " + (el.querySelector("h3")?.textContent || "")).toLowerCase();
+      return keys.some(k => txt.includes(k));
+    }) || null;
+  }
+
+  function scrollToSlug(slug) {
+    const card = findCardBySlug(slug);
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.add("highlight");
+    setTimeout(() => card.classList.remove("highlight"), 1700);
+  }
+
+  function handleHash() {
+    const raw = decodeURIComponent(location.hash.replace(/^#/, "")).toLowerCase();
+    if (!raw) return;
+    if (raw.startsWith("service-")) {
+      const s = idToSlug[raw.replace("service-", "")];
+      if (s) { history.replaceState(null, "", "#" + s); setTimeout(() => scrollToSlug(s), 250); }
+      return;
+    }
+    if (slugToMatch[raw]) setTimeout(() => scrollToSlug(raw), 250);
+  }
+
+  const heroOffer = document.getElementById("heroOffer");
+  if (heroOffer) {
+    heroOffer.setAttribute("href", "#nflx");
+    heroOffer.addEventListener("click", e => {
+      e.preventDefault();
+      history.replaceState(null, "", "#nflx");
+      scrollToSlug("nflx");
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const qc = e.target.closest("[data-qc-svc]");
+    if (!qc) return;
+    const svcId = qc.dataset.qcSvc;
+    const slug = idToSlug[svcId] || Object.keys(slugToMatch).find(k => slugToMatch[k].some(m => svcId.toLowerCase().includes(m)));
+    if (slug) history.replaceState(null, "", "#" + slug);
+  });
+
+  window.addEventListener("hashchange", handleHash);
+  handleHash();
+})();
 </script>
 </body>
 </html>
