@@ -408,7 +408,10 @@ renderV();renderP();upd();syncLivePrices();</script>
   ];
   const faqSec=document.createElement("section");
   faqSec.className="card";
-  faqSec.innerHTML=`<div class="card-title"><span>كل ما تحتاج معرفته</span></div><div class="faq-list">${faqs.map(([q,a])=>`<div class="faq-item
-</body>
+faqSec.innerHTML=`<div class="card-title"><span>كل ما تحتاج معرفته</span></div><div class="faq-list">${faqs.map(([q,a])=>`<div class="faq-item"><button type="button" class="faq-q"><span>${q}</span><span>+</span></button><div class="faq-a">${a}</div></div>`).join("")}</div>`;
+  faqSec.querySelectorAll(".faq-q").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+  if(main)main.appendChild(faqSec);
+})();
+</script></body>
 </html>
     
