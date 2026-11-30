@@ -3722,7 +3722,7 @@ if (new URLSearchParams(window.location.search).get("admin") === "1" || window.l
   openAdminPanel();
 }
 </script>
-  <!-- شريط تعليقاتكم المتحرك -->
+<!-- شريط تعليقاتكم المتحرك + إدارة الصور من لوحة التحكم -->
 <style>
 .comments-band-wrap{margin:24px 0 28px}
 .comments-band-title{text-align:center;font-size:24px;font-weight:900;color:#fff;margin-bottom:14px}
@@ -3736,26 +3736,42 @@ if (new URLSearchParams(window.location.search).get("admin") === "1" || window.l
 .comment-shot:nth-child(even){transform:rotate(2deg)}
 .comment-shot:hover{transform:rotate(0deg) scale(1.03);box-shadow:0 24px 48px rgba(3,7,18,.58);z-index:2}
 .comment-shot img{width:100%;height:auto;display:block}
+.admin-cmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.admin-cmt-item{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#14151c;display:flex;flex-direction:column}
+.admin-cmt-item img{width:100%;height:130px;object-fit:cover;background:#fff}
+.admin-cmt-item button{padding:7px;font-size:11.5px;font-weight:700;color:#ff8f98;border-top:1px solid var(--line)}
 @media(max-width:520px){.comment-shot{flex:0 0 245px}}
 </style>
-<script>
-(function(){
-  const grid = document.querySelector(".reviews-grid");
-  if (!grid || document.getElementById("commentsBandWrap")) return;
-  const imgs = Array.from({ length: 9 }, (_, i) => "comments/" + (i + 1) + ".jpg");
-  const cards = imgs.map(src =>
-    '<button type="button" class="comment-shot" aria-label="تكبير التعليق"><img src="' + src + '" alt="تعليق زبون Monsieur Sub" loading="lazy" onerror="this.closest(\'.comment-shot\').remove()"></button>'
-  ).join("");
+<script type="module">
+import { getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+const grid = document.querySelector(".reviews-grid");
+if (grid && !document.getElementById("commentsBandWrap")) {
   grid.insertAdjacentHTML("beforebegin",
     '<div class="comments-band-wrap" id="commentsBandWrap">' +
       '<h3 class="comments-band-title">تعليقاتكم 🙏🏼</h3>' +
-      '<div class="comments-band"><div class="comments-vp" id="commentsVp"><div class="comments-track">' +
-      cards + cards +
-      '</div></div></div></div>'
+      '<div class="comments-band"><div class="comments-vp" id="commentsVp"><div class="comments-track" id="commentsTrack"></div></div></div>' +
+    '</div>'
   );
+}
 
-  const vp = document.getElementById("commentsVp");
+const staticImgs = Array.from({ length: 9 }, (_, i) => "comments/" + (i + 1) + ".jpg");
+let cloudComments = [];
+
+function renderCommentsTrack() {
+  const track = document.getElementById("commentsTrack");
+  if (!track) return;
+  const all = [...cloudComments.map(c => c.src), ...staticImgs];
+  const cards = all.map(src =>
+    '<button type="button" class="comment-shot" aria-label="تكبير التعليق"><img src="' + src + '" alt="تعليق زبون Monsieur Sub" loading="lazy" onerror="this.closest(\'.comment-shot\').remove()"></button>'
+  ).join("");
+  track.innerHTML = cards + cards;
+}
+renderCommentsTrack();
+
+const vp = document.getElementById("commentsVp");
+if (vp) {
   vp.addEventListener("click", e => {
     const img = e.target.closest(".comment-shot")?.querySelector("img");
     const lb = document.getElementById("proofLightbox");
@@ -3764,30 +3780,111 @@ if (new URLSearchParams(window.location.search).get("admin") === "1" || window.l
     document.getElementById("proofLbTitle").textContent = "تعليقات زبائننا الحقيقية";
     lb.showModal();
   });
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let paused = false, t = null, frac = 0;
-  const pause = () => { paused = true; clearTimeout(t); };
-  const resume = ms => { clearTimeout(t); t = setTimeout(() => { paused = false; }, ms); };
-  vp.addEventListener("touchstart", pause, { passive: true });
-  vp.addEventListener("touchend", () => resume(1500), { passive: true });
-  vp.addEventListener("mouseenter", pause);
-  vp.addEventListener("mouseleave", () => resume(600));
-  vp.addEventListener("wheel", () => { pause(); resume(1500); }, { passive: true });
-
-  (function step() {
-    const half = vp.scrollWidth / 2;
-    if (half > 0) {
-      if (!paused) {
-        frac += 0.65;
-        if (frac >= 1) { const px = Math.floor(frac); vp.scrollLeft += px; frac -= px; }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let paused = false, t = null, frac = 0;
+    const pause = () => { paused = true; clearTimeout(t); };
+    const resume = ms => { clearTimeout(t); t = setTimeout(() => { paused = false; }, ms); };
+    vp.addEventListener("touchstart", pause, { passive: true });
+    vp.addEventListener("touchend", () => resume(1500), { passive: true });
+    vp.addEventListener("mouseenter", pause);
+    vp.addEventListener("mouseleave", () => resume(600));
+    vp.addEventListener("wheel", () => { pause(); resume(1500); }, { passive: true });
+    (function step() {
+      const half = vp.scrollWidth / 2;
+      if (half > 0) {
+        if (!paused) { frac += 0.65; if (frac >= 1) { const px = Math.floor(frac); vp.scrollLeft += px; frac -= px; } }
+        if (vp.scrollLeft >= half) vp.scrollLeft -= half;
+        else if (vp.scrollLeft <= 1 && paused) vp.scrollLeft += half;
       }
-      if (vp.scrollLeft >= half) vp.scrollLeft -= half;
-      else if (vp.scrollLeft <= 1 && paused) vp.scrollLeft += half;
+      requestAnimationFrame(step);
+    })();
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 420, scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+let db = null, commentsCol = null;
+function connectCommentsDB() {
+  if (!getApps().length) { setTimeout(connectCommentsDB, 400); return; }
+  db = getFirestore(getApp());
+  commentsCol = collection(db, "comments");
+  onSnapshot(commentsCol, snap => {
+    const list = [];
+    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+    list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    cloudComments = list;
+    renderCommentsTrack();
+    if (document.getElementById("adminCommentsTab")?.classList.contains("active")) renderAdminCommentsUI();
+  }, () => {});
+}
+connectCommentsDB();
+
+const tabs = document.getElementById("adminTabs");
+const adminBody = document.getElementById("adminBody");
+function renderAdminCommentsUI() {
+  if (!adminBody) return;
+  adminBody.innerHTML =
+    '<div class="admin-card">' +
+      '<h3>إضافة صور تعليقات جديدة</h3>' +
+      '<p class="admin-info">اختر صورة أو أكثر من هاتفك — تُضغط تلقائيًا وتظهر فورًا في شريط «تعليقاتكم» لجميع الزوار.</p>' +
+      '<label class="btn btn-primary btn-small" style="cursor:pointer">+ اختيار صور من الهاتف<input id="uploadCmtInput" type="file" accept="image/*" multiple hidden></label>' +
+      '<div class="admin-cmt-grid">' +
+        (cloudComments.length ? cloudComments.map(c =>
+          '<div class="admin-cmt-item"><img src="' + c.src + '" alt=""><button type="button" data-del-cmt="' + c.id + '">حذف</button></div>'
+        ).join("") : '<p style="font-size:12px;color:var(--subtle);margin-top:8px">لم ترفع صورًا من لوحة التحكم بعد (الصور التسع الأساسية من GitHub تعمل تلقائيًا).</p>') +
+      '</div>' +
+    '</div>';
+
+  document.getElementById("uploadCmtInput")?.addEventListener("change", async e => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length || !commentsCol) return;
+    for (const f of files) {
+      try {
+        const src = await compressImage(f);
+        await addDoc(commentsCol, { src, createdAt: new Date().toISOString() });
+      } catch {}
     }
-    requestAnimationFrame(step);
-  })();
-})();
+    e.target.value = "";
+  });
+
+  adminBody.querySelectorAll("[data-del-cmt]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      if (!commentsCol) return;
+      try { await deleteDoc(doc(commentsCol, btn.dataset.delCmt)); } catch {}
+    });
+  });
+}
+
+if (tabs && !document.getElementById("adminCommentsTab")) {
+  const tabBtn = document.createElement("button");
+  tabBtn.type = "button";
+  tabBtn.className = "admin-tab";
+  tabBtn.id = "adminCommentsTab";
+  tabBtn.textContent = "صور التعليقات";
+  tabs.appendChild(tabBtn);
+  tabBtn.addEventListener("click", () => {
+    tabs.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+    tabBtn.classList.add("active");
+    renderAdminCommentsUI();
+  });
+  tabs.addEventListener("click", e => {
+    if (e.target.closest("[data-admin-tab]")) tabBtn.classList.remove("active");
+  });
+}
 </script>
 </body>
 </html>
