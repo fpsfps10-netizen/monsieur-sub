@@ -533,6 +533,31 @@ main.wrap{position:relative;z-index:1}
   });
 })();
 </script>
+  <style>
+.dev-hint{display:none;font-size:12px;font-weight:800;padding:8px 11px;border-radius:11px;margin:-4px 0 12px;text-align:center}
+.dev-hint.ok{display:block;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);color:#6ee7b7}
+.dev-hint.warn{display:block;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fcd34d}
+</style>
+<script>
+(function(){
+  const vt=$("variantTabs");if(!vt)return;
+  const box=document.createElement("div");box.className="dev-hint";
+  vt.parentNode.insertBefore(box,vt.nextSibling);
+  const updHint=()=>{
+    if(slug==="nflx"){
+      const tv=S.v===0;
+      box.className="dev-hint "+(tv?"ok":"warn");
+      box.textContent=tv?"✅ يعمل على التلفاز (Smart TV) + الهاتف + الحاسوب":"⚠️ للهاتف والحاسوب فقط — ❌ لا يعمل على التلفاز";
+    }else if(slug==="te-od"){
+      const full=S.v===1;
+      box.className="dev-hint "+(full?"ok":"warn");
+      box.textContent=full?"✅ يعمل على التلفاز والهاتف والحاسوب (حتى 5 أجهزة)":"📺 مخصص لتلفاز واحد فقط (لا يعمل على الهاتف)";
+    }else box.className="dev-hint";
+  };
+  updHint();
+  new MutationObserver(updHint).observe($("stickyPrice"),{childList:true,characterData:true,subtree:true});
+})();
+</script>
 </body>
   <style>
 .plan-btn{background:linear-gradient(160deg,#1a213d,#11162b)!important;border:1.5px solid rgba(255,255,255,.11)!important}
