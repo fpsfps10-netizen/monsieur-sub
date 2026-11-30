@@ -412,6 +412,55 @@ faqSec.innerHTML=`<div class="card-title"><span>كل ما تحتاج معرفت�
   faqSec.querySelectorAll(".faq-q").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
   if(main)main.appendChild(faqSec);
 })();
-</script></body>
+</script>
+  <style>
+body::before{content:"";position:fixed;inset:0 0 auto;height:280px;background:radial-gradient(ellipse at top,var(--ac),transparent 70%);opacity:.16;pointer-events:none;z-index:0}
+main.wrap{position:relative;z-index:1}
+.plan-btn:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;padding:13px 15px}
+.plan-btn:last-child:nth-child(odd) .plan-sub{margin-top:0}
+.price-spot{margin-top:14px;background:linear-gradient(145deg,#0a0f22,rgba(255,255,255,.02));border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center}
+.ps-val{font-size:28px;font-weight:900;color:#fff;line-height:1.15;direction:ltr}
+.ps-meta{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:800}
+.ps-day{color:#93c5fd}
+.ps-save{color:#34d399;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);padding:2px 9px;border-radius:999px;display:none}
+.ps-save.show{display:inline-block}
+.steps-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st-box{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:11px 8px;text-align:center}
+.st-num{width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:var(--ac);color:#fff;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.st-box b{display:block;font-size:12px;font-weight:800;color:#fff}
+.st-box span{font-size:10.5px;color:var(--mt)}
+</style>
+<script>
+(function(){
+  const sec1=$("plansGrid")&&$("plansGrid").closest(".card");
+  if(sec1){
+    const spot=document.createElement("div");
+    spot.className="price-spot";
+    spot.innerHTML=`<div class="ps-val" id="psVal">800 DA</div><div class="ps-meta"><span class="ps-day" id="psDay"></span><span class="ps-save" id="psSave"></span></div>`;
+    sec1.appendChild(spot);
+    const syncSpot=()=>{
+      const sp=$("stickyPrice"),dp=$("dailyPill"),sv=$("savePill");
+      if(sp)$("psVal").textContent=sp.textContent;
+      if(dp)$("psDay").textContent=dp.textContent;
+      if(sv){$("psSave").textContent=sv.textContent;$("psSave").classList.toggle("show",sv.classList.contains("show"));}
+    };
+    syncSpot();
+    new MutationObserver(syncSpot).observe($("stickyPrice"),{childList:true,characterData:true,subtree:true});
+  }
+  const btns=Array.from(document.querySelectorAll("#plansGrid .plan-btn"));
+  const pop=btns.find(b=>b.textContent.includes("الأكثر طلباً")||b.textContent.includes("3 أشهر"));
+  if(pop&&!pop.classList.contains("active"))pop.click();
+  const main=document.querySelector("main.wrap");
+  if(main){
+    const st=document.createElement("section");
+    st.className="card";
+    st.innerHTML=`<div class="card-title"><span>3 خطوات ويصلك اشتراكك</span></div><div class="steps-3"><div class="st-box"><div class="st-num">1</div><b>اختر الباقة</b><span>والمدة المناسبة</span></div><div class="st-box"><div class="st-num">2</div><b>ادفع بأمان</b><span>0% رسوم محلياً</span></div><div class="st-box"><div class="st-num">3</div><b>استلم فوراً</b><span>تفعيل عبر واتساب</span></div></div>`;
+    const cards=main.querySelectorAll("section.card");
+    const last=cards[cards.length-1];
+    if(last)main.insertBefore(st,last);else main.appendChild(st);
+  }
+})();
+</script>
+</body>
 </html>
     
