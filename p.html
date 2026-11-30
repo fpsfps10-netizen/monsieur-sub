@@ -480,5 +480,32 @@ main.wrap{position:relative;z-index:1}
 .c-track img{width:265px!important;height:auto!important;max-height:280px!important;object-fit:contain!important;background:#111!important;border-radius:16px!important;box-shadow:0 14px 30px rgba(0,0,0,.45)!important}
   </style>
 </body>
+  <style>
+.c-band{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.c-band::-webkit-scrollbar{display:none}
+.c-track{animation:none!important;transform:none!important}
+</style>
+<script>
+(function(){
+  const b=document.querySelector(".c-band");
+  if(!b)return;
+  b.setAttribute("dir","ltr");
+  let pause=false,t;
+  const hold=()=>{pause=true;clearTimeout(t);};
+  const free=()=>{clearTimeout(t);t=setTimeout(()=>pause=false,1200);};
+  b.addEventListener("touchstart",hold,{passive:true});
+  b.addEventListener("touchend",free,{passive:true});
+  b.addEventListener("pointerdown",hold);
+  b.addEventListener("pointerup",free);
+  b.addEventListener("pointercancel",free);
+  (function step(){
+    if(!pause){
+      b.scrollLeft+=0.7;
+      if(b.scrollLeft>=b.scrollWidth/2)b.scrollLeft=0;
+    }
+    requestAnimationFrame(step);
+  })();
+})();
+</script>
 </html>
     
