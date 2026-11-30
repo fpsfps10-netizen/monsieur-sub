@@ -3722,5 +3722,72 @@ if (new URLSearchParams(window.location.search).get("admin") === "1" || window.l
   openAdminPanel();
 }
 </script>
+  <!-- شريط تعليقاتكم المتحرك -->
+<style>
+.comments-band-wrap{margin:24px 0 28px}
+.comments-band-title{text-align:center;font-size:24px;font-weight:900;color:#fff;margin-bottom:14px}
+.comments-band{position:relative;border-radius:22px;padding:26px 0;background:linear-gradient(135deg,#0284c7 0%,#2563eb 52%,#6d28d9 100%);box-shadow:0 20px 50px -20px rgba(37,99,235,.55);overflow:hidden}
+.comments-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.16),transparent 55%);pointer-events:none}
+.comments-vp{position:relative;overflow-x:auto;direction:ltr;padding:12px 10px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.comments-vp::-webkit-scrollbar{display:none}
+.comments-vp:active{cursor:grabbing}
+.comments-track{display:flex;align-items:center;gap:18px;width:max-content}
+.comment-shot{flex:0 0 265px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(3,7,18,.42);transform:rotate(-2deg);transition:transform .25s ease,box-shadow .25s ease;cursor:pointer}
+.comment-shot:nth-child(even){transform:rotate(2deg)}
+.comment-shot:hover{transform:rotate(0deg) scale(1.03);box-shadow:0 24px 48px rgba(3,7,18,.58);z-index:2}
+.comment-shot img{width:100%;height:auto;display:block}
+@media(max-width:520px){.comment-shot{flex:0 0 245px}}
+</style>
+<script>
+(function(){
+  const grid = document.querySelector(".reviews-grid");
+  if (!grid || document.getElementById("commentsBandWrap")) return;
+  const imgs = Array.from({ length: 9 }, (_, i) => "comments/" + (i + 1) + ".jpg");
+  const cards = imgs.map(src =>
+    '<button type="button" class="comment-shot" aria-label="تكبير التعليق"><img src="' + src + '" alt="تعليق زبون Monsieur Sub" loading="lazy" onerror="this.closest(\'.comment-shot\').remove()"></button>'
+  ).join("");
+
+  grid.insertAdjacentHTML("beforebegin",
+    '<div class="comments-band-wrap" id="commentsBandWrap">' +
+      '<h3 class="comments-band-title">تعليقاتكم 🙏🏼</h3>' +
+      '<div class="comments-band"><div class="comments-vp" id="commentsVp"><div class="comments-track">' +
+      cards + cards +
+      '</div></div></div></div>'
+  );
+
+  const vp = document.getElementById("commentsVp");
+  vp.addEventListener("click", e => {
+    const img = e.target.closest(".comment-shot")?.querySelector("img");
+    const lb = document.getElementById("proofLightbox");
+    if (!img || !lb) return;
+    document.getElementById("proofLbImg").src = img.src;
+    document.getElementById("proofLbTitle").textContent = "تعليقات زبائننا الحقيقية";
+    lb.showModal();
+  });
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let paused = false, t = null, frac = 0;
+  const pause = () => { paused = true; clearTimeout(t); };
+  const resume = ms => { clearTimeout(t); t = setTimeout(() => { paused = false; }, ms); };
+  vp.addEventListener("touchstart", pause, { passive: true });
+  vp.addEventListener("touchend", () => resume(1500), { passive: true });
+  vp.addEventListener("mouseenter", pause);
+  vp.addEventListener("mouseleave", () => resume(600));
+  vp.addEventListener("wheel", () => { pause(); resume(1500); }, { passive: true });
+
+  (function step() {
+    const half = vp.scrollWidth / 2;
+    if (half > 0) {
+      if (!paused) {
+        frac += 0.65;
+        if (frac >= 1) { const px = Math.floor(frac); vp.scrollLeft += px; frac -= px; }
+      }
+      if (vp.scrollLeft >= half) vp.scrollLeft -= half;
+      else if (vp.scrollLeft <= 1 && paused) vp.scrollLeft += half;
+    }
+    requestAnimationFrame(step);
+  })();
+})();
+</script>
 </body>
 </html>
