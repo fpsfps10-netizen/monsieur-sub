@@ -271,8 +271,45 @@ $("checkoutForm").addEventListener("submit",async e=>{
   btn.disabled=false;btn.textContent="تأكيد الطلب عبر واتساب ←";
   window.location.href=wa;
 });
-renderV();renderP();upd();
-</script>
+const SLUG_IDS={"nflx":["netflix"],"spt":["spotify"],"te-od":["tod"],"show1001":["showflix"],"gm-ni":["gemini"],"neo":["iptv-neo","neo"],"prm-v":["prime"],"sh-vip":["shahid"]};
+function applyCfg(cfg){
+  if(!cfg||!Array.isArray(cfg.services))return;
+  const keys=SLUG_IDS[slug]||[slug];
+  const svc=cfg.services.find(s=>keys.some(k=>String(s.id||"").toLowerCase().includes(k)||String(s.name||"").toLowerCase().includes(k)));
+  if(!svc||!Array.isArray(svc.plans)||!svc.plans.length)return;
+  const vs=svc.plans.map(pl=>({
+    label:pl.name||P.name,
+    plans:(pl.durations||[]).filter(d=>!d.unavailable&&d.price!==null).map(d=>({
+      label:d.months===0?(d.note||"تجربة 24 ساعة"):d.months===1?"شهر واحد":d.months===2?"شهران":d.months===12?"سنة كاملة":d.months+" أشهر",
+      days:d.months===0?1:d.months*30,
+      price:Number(d.price),
+      noFlexyFee:!!d.noSurcharge
+    }))
+  })).filter(v=>v.plans.length);
+  if(vs.length){P.variants=vs;if(S.v>=vs.length)S.v=0;if(S.p>=vs[S.v].plans.length)S.p=0;renderV();renderP();upd();}
+}
+function fromFS(v){
+  if(!v||typeof v!=="object")return null;
+  if("stringValue"in v)return v.stringValue;
+  if("integerValue"in v)return Number(v.integerValue);
+  if("doubleValue"in v)return v.doubleValue;
+  if("booleanValue"in v)return v.booleanValue;
+  if("nullValue"in v)return null;
+  if("arrayValue"in v)return(v.arrayValue.values||[]).map(fromFS);
+  if("mapValue"in v){const o={};for(const k in v.mapValue.fields||{})o[k]=fromFS(v.mapValue.fields[k]);return o;}
+  return null;
+}
+async function syncLivePrices(){
+  try{const loc=JSON.parse(localStorage.getItem("monsieurSubConfigV11")||"null");if(loc)applyCfg(loc);}catch{}
+  try{
+    const AK="AIzaSyDisFH--cwz52FGGxYIypCD_VunhvJU7y8";
+    const a=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${AK}`,{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(r=>r.json());
+    if(!a.idToken)return;
+    const d=await fetch("https://firestore.googleapis.com/v1/projects/monsieur-sub/databases/(default)/documents/artifacts/default-app-id/public/data/store/config",{headers:{Authorization:"Bearer "+a.idToken}}).then(r=>r.json());
+    if(d&&d.fields){const cfg={};for(const k in d.fields)cfg[k]=fromFS(d.fields[k]);applyCfg(cfg);}
+  }catch{}
+}
+renderV();renderP();upd();syncLivePrices();</script>
 </body>
 </html>
     
