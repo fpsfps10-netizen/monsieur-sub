@@ -556,8 +556,11 @@ main.wrap{position:relative;z-index:1}
       const full=S.v===1;
       box.className="dev-hint "+(full?"ok":"warn");
       box.textContent=full?"✅ يعمل على التلفاز والهاتف والحاسوب (حتى 5 أجهزة)":"📺 مخصص لتلفاز واحد فقط (لا يعمل على الهاتف)";
-    }else box.className="dev-hint";
-  };
+}else if(slug==="sh-vip"){
+      const tv=S.v===0;
+      box.className="dev-hint "+(tv?"ok":"warn");
+      box.textContent=tv?"✅ يعمل على التلفاز + الهاتف أو الكمبيوتر (شاشة واحدة لشخص واحد — عدم مشاركة الحساب)":"⚠️ للهاتف والحاسوب فقط (شاشة واحدة) — ❌ لا يعمل على التلفاز";
+    }else box.className="dev-hint";  };
   updHint();
   new MutationObserver(updHint).observe($("stickyPrice"),{childList:true,characterData:true,subtree:true});
 })();
