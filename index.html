@@ -3724,6 +3724,25 @@ if (new URLSearchParams(window.location.search).get("admin") === "1" || window.l
 </script>
 <!-- شريط تعليقاتكم المتحرك + إدارة الصور من لوحة التحكم -->
 <style>
+  /* ضغط الأقسام الثلاثة على الهاتف وتقليص التمرير */
+.trust-stats{display:none!important}
+@media(max-width:640px){
+  .section{padding-block:44px 0}
+  .section-heading h2{font-size:26px}
+  .steps-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+  .how-step{padding:14px 12px}
+  .how-step-top{margin-bottom:10px}
+  .how-step-number{font-size:20px}
+  .how-step h3{font-size:14px}
+  .how-step p{font-size:11px;line-height:1.6}
+  .payments-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+  .payment-card{padding:13px 11px}
+  .payment-card>p{display:none}
+  .payment-card-top{margin-bottom:8px;gap:8px}
+  .payment-icon{width:32px;height:32px}
+  .payment-card h3{font-size:12.5px}
+  .copy-number{padding:7px 8px;min-height:34px;font-size:10.5px}
+}
 .comments-band-wrap{margin:24px 0 28px}
 .comments-band-title{text-align:center;font-size:24px;font-weight:900;color:#fff;margin-bottom:14px}
 .comments-band{position:relative;border-radius:22px;padding:26px 0;background:linear-gradient(135deg,#0284c7 0%,#2563eb 52%,#6d28d9 100%);box-shadow:0 20px 50px -20px rgba(37,99,235,.55);overflow:hidden}
