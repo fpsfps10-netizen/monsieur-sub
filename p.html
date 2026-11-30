@@ -479,6 +479,29 @@ main.wrap{position:relative;z-index:1}
 .c-track{gap:18px!important;align-items:center!important}
 .c-track img{width:265px!important;height:auto!important;max-height:280px!important;object-fit:contain!important;background:#111!important;border-radius:16px!important;box-shadow:0 14px 30px rgba(0,0,0,.45)!important}
   </style>
+  <style>
+.hero-logo{width:126px!important;height:126px!important;min-width:0!important;padding:10px!important;border-radius:24px!important;box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 28px var(--acs)!important;flex-direction:column;gap:4px}
+.hero-logo svg{width:100%;height:auto;display:block}
+</style>
+<script>
+(function(){
+  const lg=document.querySelector(".hero-logo");
+  if(!lg)return;
+  lg.style.background=`radial-gradient(circle at 30% 20%, ${P.accent}33, ${P.accent}12)`;
+  lg.style.border=`1px solid ${P.accent}55`;
+  const LOGOS={
+    "nflx":`<svg viewBox="0 0 140 60"><defs><path id="nfArc" d="M10,40 Q70,32 130,40"/></defs><text fill="#e50914" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="25" letter-spacing="1.2"><textPath href="#nfArc" startOffset="50%" text-anchor="middle">NETFLIX</textPath></text></svg>`,
+    "spt":`<svg viewBox="0 0 64 64" style="width:58px"><circle cx="32" cy="32" r="28" fill="#1db954"/><path d="M19 25c9-3 20-2 27 2M21 34c7-2 16-1 22 2M23 42c6-1 13-1 18 2" stroke="#07130c" stroke-width="4" stroke-linecap="round" fill="none"/></svg><span style="font-size:13px;font-weight:900;color:#1db954;letter-spacing:.5px">Spotify</span>`,
+    "te-od":`<span style="font-size:32px;font-weight:900;color:#fff;letter-spacing:2px;line-height:1">TOD</span><span style="font-size:11px;font-weight:800;color:#c4b5fd;letter-spacing:2px">SPORTS &amp; TV</span>`,
+    "show1001":`<span style="font-size:18px;font-weight:900;color:#f59e0b;letter-spacing:.5px">SHOWFLIX</span><span style="font-size:15px;font-weight:900;color:#fff;letter-spacing:2px">1001</span>`,
+    "gm-ni":`<svg viewBox="0 0 48 48" style="width:44px"><path d="M24 4c1 11 9 19 20 20-11 1-19 9-20 20-1-11-9-19-20-20 11-1 19-9 20-20z" fill="#38bdf8"/></svg><span style="font-size:13px;font-weight:900;color:#bae6fd">Gemini+</span>`,
+    "neo":`<span style="font-size:28px;font-weight:900;color:#22d3ee;letter-spacing:1.5px;line-height:1">NEO</span><span style="font-size:11px;font-weight:900;color:#fff;background:#0891b2;padding:2px 8px;border-radius:6px">4K PRO</span>`,
+    "prm-v":`<svg viewBox="0 0 120 60"><text x="60" y="30" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="22">prime</text><path d="M26 40 Q60 54 94 40" stroke="#00a8e1" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M88 36 L96 40 L90 47" stroke="#00a8e1" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+    "sh-vip":`<span style="font-size:20px;font-weight:900;color:#fff;letter-spacing:1px">SHAHID</span><span style="font-size:12px;font-weight:900;color:#052e16;background:#34d399;padding:1px 10px;border-radius:999px">VIP</span>`
+  };
+  if(LOGOS[slug])lg.innerHTML=LOGOS[slug];
+})();
+</script>
 </body>
   <style>
 .c-band{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
