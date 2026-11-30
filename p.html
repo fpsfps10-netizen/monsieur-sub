@@ -1,867 +1,278 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Monsieur Sub — اشتراكات رقمية فورية</title>
-  <meta name="description" content="اطلب اشتراكك الرقمي الآن في الجزائر مع تفعيل فوري، ضمان كامل، ودفع محلي آمن عبر BaridiMob وCCP وCIB وFlexy." />
-  <meta property="og:title" content="Monsieur Sub — تفعيل فوري وضمان كامل" />
-  <meta property="og:description" content="اختر باقتك واطلب في ثوانٍ مع دعم فني متواصل." />
-  <meta property="og:image" content="https://www.monsieursub.store/og-image.jpg" />
-  <meta name="theme-color" content="#070913" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Meta Pixel -->
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1071485905290736');
-    fbq('track', 'PageView');
-  </script>
-
-  <style>
-    :root {
-      --bg: #070913;
-      --surface: #0f1324;
-      --surface-2: #161b33;
-      --border: rgba(255,255,255,0.09);
-      --text: #f3f6ff;
-      --muted: #9aa4c2;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59,130,246,0.16);
-      --green: #10b981;
-      --amber: #f59e0b;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      overflow-x: clip;
-      max-width: 100%;
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body { padding-bottom: 92px; line-height: 1.55; }
-
-    /* Top bar */
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(7,9,19,0.86);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand {
-      display: flex; align-items: center; gap: 8px;
-      font-weight: 900; font-size: 16px; color: #fff; text-decoration: none;
-    }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 12px var(--accent);
-    }
-    .back-link {
-      font-size: 12.5px; font-weight: 700; color: var(--muted);
-      text-decoration: none; padding: 6px 12px;
-      border: 1px solid var(--border); border-radius: 999px;
-      background: rgba(255,255,255,0.03);
-    }
-
-    .wrap { max-width: 540px; margin: 0 auto; padding: 16px 14px 24px; }
-
-    /* Hero */
-    .hero {
-      position: relative; overflow: hidden;
-      background: linear-gradient(145deg, var(--surface) 0%, #0b0f1e 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px; padding: 20px 16px; margin-bottom: 14px;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: -40% -20% auto; height: 180px;
-      background: radial-gradient(circle, var(--accent-soft), transparent 70%);
-      pointer-events: none;
-    }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; position: relative; }
-    .code-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 900; letter-spacing: .5px;
-      padding: 4px 11px; border-radius: 999px;
-      background: var(--accent-soft); color: #fff; border: 1px solid var(--accent);
-    }
-    .stock-pill {
-      font-size: 11.5px; font-weight: 700; color: var(--green);
-      background: rgba(16,185,129,0.12); padding: 4px 10px; border-radius: 999px;
-    }
-    .hero h1 { font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 6px; position: relative; }
-    .hero-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; position: relative; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; position: relative; }
-    .trust-chip {
-      font-size: 11.5px; font-weight: 700; color: #dbe5ff;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      padding: 4px 9px; border-radius: 8px;
-    }
-    .features { list-style: none; display: grid; gap: 6px; position: relative; }
-    .features li { font-size: 13px; color: #d5ddf5; display: flex; align-items: center; gap: 8px; }
-    .features li::before { content: "✓"; color: var(--green); font-weight: 900; }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .card-title {
-      font-size: 14.5px; font-weight: 800; margin-bottom: 11px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .daily-badge {
-      font-size: 11.5px; font-weight: 800; color: #93c5fd;
-      background: rgba(59,130,246,0.14); padding: 3px 9px; border-radius: 999px;
-    }
-
-    /* Variant Tabs */
-    .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-    .seg-btn {
-      background: var(--surface-2); color: var(--muted);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 8px; font-family: inherit; font-size: 13px; font-weight: 800;
-      cursor: pointer; transition: .15s;
-    }
-    .seg-btn.active {
-      color: #fff; background: var(--accent-soft);
-      border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset;
-    }
-
-    /* Plans Grid */
-    .plans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .plan-btn {
-      position: relative; text-align: right;
-      background: var(--surface-2); color: var(--text);
-      border: 1.5px solid var(--border); border-radius: 13px;
-      padding: 12px 11px; font-family: inherit; cursor: pointer; transition: .15s;
-      display: flex; flex-direction: column; gap: 3px;
-    }
-    .plan-btn.active {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, var(--accent-soft), rgba(22,27,51,0.9));
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-    }
-    .plan-tag {
-      position: absolute; top: -8px; left: 10px;
-      font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-      background: var(--amber); color: #0b0f1e;
-    }
-    .plan-dur { font-size: 13.5px; font-weight: 800; }
-    .plan-price { font-size: 16.5px; font-weight: 900; color: #fff; }
-    .plan-sub { font-size: 11px; color: var(--muted); }
-
-    /* Screens */
-    .screens-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .scr-btn {
-      background: var(--surface-2); color: var(--muted);
-      border: 1px solid var(--border); border-radius: 11px;
-      padding: 9px 6px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
-    }
-    .scr-btn.active { color: #fff; border-color: var(--accent); background: var(--accent-soft); }
-
-    /* Payment Grid */
-    .pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .pay-btn {
-      background: var(--surface-2); color: var(--text);
-      border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 10px 9px; font-family: inherit; text-align: right; cursor: pointer;
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .pay-btn.active { border-color: var(--accent); background: var(--accent-soft); }
-    .pay-name { font-size: 13px; font-weight: 800; }
-    .pay-fee { font-size: 11px; font-weight: 700; color: var(--green); }
-    .pay-fee.warn { color: var(--amber); }
-
-    /* RIP Box */
-    .rip-box {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(16,185,129,0.09); border: 1px dashed rgba(16,185,129,0.45);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-    }
-    .rip-box.show { display: flex; }
-    .rip-code { font-family: monospace; font-size: 13px; font-weight: 800; color: #fff; direction: ltr; }
-    .copy-btn {
-      background: var(--green); color: #051610; border: 0; border-radius: 8px;
-      padding: 6px 11px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
-      white-space: nowrap;
-    }
-    .night-note {
-      display: none; font-size: 11.5px; color: #fcd34d;
-      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.28);
-      border-radius: 10px; padding: 8px 10px; margin-bottom: 12px;
-    }
-    .night-note.show { display: block; }
-
-    /* Inputs */
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 800; color: #cbd5f5; margin-bottom: 5px; }
-    .field input, .field textarea {
-      width: 100%; background: #0a0e1d; color: #fff;
-      border: 1px solid var(--border); border-radius: 11px;
-      padding: 11px 12px; font-family: inherit; font-size: 14px; outline: none;
-    }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); }
-
-    /* Summary Box */
-    .summary {
-      background: #0a0e1d; border: 1px solid var(--border);
-      border-radius: 13px; padding: 12px; margin: 12px 0;
-      display: grid; gap: 6px; font-size: 13px;
-    }
-    .sum-row { display: flex; justify-content: space-between; color: var(--muted); }
-    .sum-row.total {
-      border-top: 1px solid var(--border); padding-top: 8px; margin-top: 2px;
-      color: #fff; font-size: 16px; font-weight: 900;
-    }
-
-    .submit-btn {
-      width: 100%; border: 0; border-radius: 14px;
-      padding: 14px; font-family: inherit; font-size: 16px; font-weight: 900;
-      color: #fff; background: linear-gradient(90deg, #2563eb, #3b82f6);
-      box-shadow: 0 8px 24px rgba(37,99,235,0.38); cursor: pointer;
-    }
-    .submit-btn:disabled { opacity: .65; cursor: wait; }
-
-    /* Confirmation */
-    .confirm-box {
-      display: none; text-align: center;
-      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.4);
-      border-radius: 16px; padding: 18px 14px; margin-top: 12px;
-    }
-    .confirm-box.show { display: block; }
-    .order-id { font-family: monospace; font-size: 17px; font-weight: 900; color: var(--green); margin: 6px 0; }
-    .wa-btn {
-      display: inline-block; margin-top: 10px; text-decoration: none;
-      background: #25D366; color: #052010; font-weight: 900; font-size: 14px;
-      padding: 10px 18px; border-radius: 12px;
-    }
-
-    /* Comments Proof Strip */
-    .proof-title { font-size: 14px; font-weight: 900; margin-bottom: 10px; text-align: center; }
-    .proof-strip {
-      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
-      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    }
-    .proof-strip::-webkit-scrollbar { display: none; }
-    .proof-strip img {
-      width: 170px; height: 220px; object-fit: cover; flex-shrink: 0;
-      border-radius: 14px; border: 1px solid var(--border); scroll-snap-align: start;
-      background: var(--surface-2);
-    }
-
-    /* Sticky Bottom Bar (matching reference) */
-    .sticky-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: rgba(7,9,19,0.95); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-    .sticky-inner {
-      max-width: 540px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .sticky-cta {
-      flex: 1; border: 0; border-radius: 14px; padding: 13px 16px;
-      font-family: inherit; font-size: 16px; font-weight: 900; color: #fff;
-      background: linear-gradient(90deg, #3b82f6, #2563eb);
-      box-shadow: 0 6px 20px rgba(37,99,235,0.4); cursor: pointer;
-    }
-    .sticky-info { text-align: left; direction: ltr; min-width: 112px; }
-    .sticky-code { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .6px; }
-    .sticky-price { font-size: 20px; font-weight: 900; color: #fff; line-height: 1.15; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0"/>
+<title>Monsieur Sub — اشتراكات رقمية فورية</title>
+<meta name="description" content="اطلب اشتراكك الرقمي الآن في الجزائر مع تفعيل فوري، ضمان كامل، ودفع محلي آمن."/>
+<meta property="og:title" content="Monsieur Sub — تفعيل فوري وضمان كامل"/>
+<meta property="og:image" content="https://www.monsieursub.store/og-image.jpg"/>
+<meta name="theme-color" content="#070913"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet"/>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1071485905290736');fbq('track','PageView');</script>
+<style>
+:root{--bg:#070913;--sf:#0f1324;--sf2:#161b33;--bd:rgba(255,255,255,.09);--tx:#f3f6ff;--mt:#9aa4c2;--ac:#3b82f6;--acs:rgba(59,130,246,.16);--gr:#10b981;--am:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font-family:'Cairo',system-ui,sans-serif;overflow-x:clip;max-width:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:92px;line-height:1.55}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(7,9,19,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;color:#fff;text-decoration:none}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.back-link{font-size:12.5px;font-weight:700;color:var(--mt);text-decoration:none;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,255,255,.03)}
+.wrap{max-width:540px;margin:0 auto;padding:16px 14px 24px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--sf),#0b0f1e);border:1px solid var(--bd);border-radius:20px;padding:20px 16px;margin-bottom:14px}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:180px;background:radial-gradient(circle,var(--acs),transparent 70%);pointer-events:none}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;position:relative}
+.code-pill{font-size:12px;font-weight:900;padding:4px 11px;border-radius:999px;background:var(--acs);color:#fff;border:1px solid var(--ac)}
+.stock-pill{font-size:11.5px;font-weight:700;color:var(--gr);background:rgba(16,185,129,.12);padding:4px 10px;border-radius:999px}
+.hero h1{font-size:24px;font-weight:900;line-height:1.25;margin-bottom:6px;position:relative}
+.hero-sub{font-size:13.5px;color:var(--mt);margin-bottom:14px;position:relative}
+.trust-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;position:relative}
+.trust-chip{font-size:11.5px;font-weight:700;color:#dbe5ff;background:rgba(255,255,255,.05);border:1px solid var(--bd);padding:4px 9px;border-radius:8px}
+.features{list-style:none;display:grid;gap:6px;position:relative}
+.features li{font-size:13px;color:#d5ddf5;display:flex;align-items:center;gap:8px}
+.features li::before{content:"✓";color:var(--gr);font-weight:900}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.card-title{font-size:14.5px;font-weight:800;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between}
+.daily-badge{font-size:11.5px;font-weight:800;color:#93c5fd;background:rgba(59,130,246,.14);padding:3px 9px;border-radius:999px}
+.seg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.seg-btn{background:var(--sf2);color:var(--mt);border:1px solid var(--bd);border-radius:12px;padding:10px 8px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.seg-btn.active{color:#fff;background:var(--acs);border-color:var(--ac)}
+.plans-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.plan-btn{position:relative;text-align:right;background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd);border-radius:13px;padding:12px 11px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.plan-btn.active{border-color:var(--ac);background:linear-gradient(180deg,var(--acs),rgba(22,27,51,.9))}
+.plan-tag{position:absolute;top:-8px;left:10px;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:var(--am);color:#0b0f1e}
+.plan-dur{font-size:13.5px;font-weight:800}
+.plan-price{font-size:16.5px;font-weight:900;color:#fff}
+.plan-sub{font-size:11px;color:var(--mt)}
+.screens-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.scr-btn{background:var(--sf2);color:var(--mt);border:1px solid var(--bd);border-radius:11px;padding:9px 6px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.scr-btn.active{color:#fff;border-color:var(--ac);background:var(--acs)}
+.pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.pay-btn{background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd);border-radius:12px;padding:10px 9px;font-family:inherit;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.pay-btn.active{border-color:var(--ac);background:var(--acs)}
+.pay-name{font-size:13px;font-weight:800}
+.pay-fee{font-size:11px;font-weight:700;color:var(--gr)}
+.pay-fee.warn{color:var(--am)}
+.rip-box{display:none;align-items:center;justify-content:space-between;gap:8px;background:rgba(16,185,129,.09);border:1px dashed rgba(16,185,129,.45);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.rip-box.show{display:flex}
+.rip-code{font-family:monospace;font-size:13px;font-weight:800;color:#fff;direction:ltr}
+.copy-btn{background:var(--gr);color:#051610;border:0;border-radius:8px;padding:6px 11px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.night-note{display:none;font-size:11.5px;color:#fcd34d;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.night-note.show{display:block}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:#cbd5f5;margin-bottom:5px}
+.field input{width:100%;background:#0a0e1d;color:#fff;border:1px solid var(--bd);border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14px;outline:none}
+.field input:focus{border-color:var(--ac)}
+.summary{background:#0a0e1d;border:1px solid var(--bd);border-radius:13px;padding:12px;margin:12px 0;display:grid;gap:6px;font-size:13px}
+.sum-row{display:flex;justify-content:space-between;color:var(--mt)}
+.sum-row.total{border-top:1px solid var(--bd);padding-top:8px;margin-top:2px;color:#fff;font-size:16px;font-weight:900}
+.submit-btn{width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(90deg,#2563eb,#3b82f6);box-shadow:0 8px 24px rgba(37,99,235,.38);cursor:pointer}
+.submit-btn:disabled{opacity:.65}
+.confirm-box{display:none;text-align:center;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.4);border-radius:16px;padding:18px 14px;margin-top:12px}
+.confirm-box.show{display:block}
+.order-id{font-family:monospace;font-size:17px;font-weight:900;color:var(--gr);margin:6px 0}
+.wa-btn{display:inline-block;margin-top:10px;text-decoration:none;background:#25D366;color:#052010;font-weight:900;font-size:14px;padding:10px 18px;border-radius:12px}
+.proof-title{font-size:14px;font-weight:900;margin-bottom:10px;text-align:center}
+.proof-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.proof-strip::-webkit-scrollbar{display:none}
+.proof-strip img{width:170px;height:220px;object-fit:cover;flex-shrink:0;border-radius:14px;border:1px solid var(--bd);scroll-snap-align:start;background:var(--sf2)}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(7,9,19,.95);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:10px 14px}
+.sticky-inner{max-width:540px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sticky-cta{flex:1;border:0;border-radius:14px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(90deg,#3b82f6,#2563eb);box-shadow:0 6px 20px rgba(37,99,235,.4);cursor:pointer}
+.sticky-info{text-align:left;direction:ltr;min-width:112px}
+.sticky-code{font-size:12px;font-weight:800;color:var(--mt)}
+.sticky-price{font-size:20px;font-weight:900;color:#fff;line-height:1.15}
+</style>
 </head>
 <body>
-
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-dot"></span>
-      <span>Monsieur Sub</span>
-    </a>
-    <a class="back-link" href="/">← كل الخدمات</a>
-  </header>
-
-  <main class="wrap">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-top">
-        <span class="code-pill" id="pCode">NFLX</span>
-        <span class="stock-pill">● متوفر للتفعيل الفوري</span>
-      </div>
-      <h1 id="pTitle">اشتراك Netflix 4K</h1>
-      <p class="hero-sub" id="pSub">مشاهدة بدون حدود بجودة Ultra HD مع ضمان كامل طوال المدة.</p>
-      <div class="trust-row">
-        <span class="trust-chip">⚡ تفعيل خلال دقائق</span>
-        <span class="trust-chip">🛡️ ضمان كامل</span>
-        <span class="trust-chip">🇩🇿 دفع محلي 0% رسوم</span>
-      </div>
-      <ul class="features" id="pFeatures"></ul>
-    </section>
-
-    <!-- Plan Selection -->
-    <section class="card">
-      <div class="card-title">
-        <span>1. اختر الباقة والمدة</span>
-        <span class="daily-badge" id="dailyPill">26 DA / يومياً</span>
-      </div>
-
-      <div class="seg-grid" id="variantTabs" style="display:none;"></div>
-      <div class="plans-grid" id="plansGrid"></div>
-
-      <div id="screensWrap" style="display:none;">
-        <div style="font-size:12.5px;font-weight:800;color:#cbd5f5;margin-top:12px;">عدد الشاشات:</div>
-        <div class="screens-row" id="screensRow">
-          <button type="button" class="scr-btn active" data-scr="1">1 شاشة</button>
-          <button type="button" class="scr-btn" data-scr="2">2 شاشات</button>
-          <button type="button" class="scr-btn" data-scr="3">3 شاشات</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fast Checkout -->
-    <section class="card" id="order-form">
-      <div class="card-title">
-        <span>2. إتمام الطلب السريع</span>
-      </div>
-
-      <div class="pay-grid" id="payGrid">
-        <button type="button" class="pay-btn active" data-pay="baridimob">
-          <span class="pay-name">BaridiMob</span>
-          <span class="pay-fee">بدون رسوم (0%)</span>
-        </button>
-        <button type="button" class="pay-btn" data-pay="ccp">
-          <span class="pay-name">CCP</span>
-          <span class="pay-fee">بدون رسوم (0%)</span>
-        </button>
-        <button type="button" class="pay-btn" data-pay="cib">
-          <span class="pay-name">CIB / EDAHABIA</span>
-          <span class="pay-fee">بدون رسوم (0%)</span>
-        </button>
-        <button type="button" class="pay-btn" data-pay="flexy">
-          <span class="pay-name">Flexy</span>
-          <span class="pay-fee warn" id="flexyLabel">+20% رسوم</span>
-        </button>
-        <button type="button" class="pay-btn" data-pay="visa">
-          <span class="pay-name">Visa / Mastercard</span>
-          <span class="pay-fee">بدون رسوم (0%)</span>
-        </button>
-        <button type="button" class="pay-btn" data-pay="usdt">
-          <span class="pay-name">USDT</span>
-          <span class="pay-fee">بدون رسوم (0%)</span>
-        </button>
-      </div>
-
-      <div class="rip-box show" id="ripBox">
-        <div>
-          <div style="font-size:11px;color:#9aa4c2;">حساب BaridiMob (RIP):</div>
-          <div class="rip-code">00799999002368124450</div>
-        </div>
-        <button type="button" class="copy-btn" id="copyRipBtn">نسخ RIP</button>
-      </div>
-
-      <div class="night-note" id="nightNote">
-        ⏰ ملاحظة: بين 00:00 و03:00 ليلاً قد تتأخر تحويلات BaridiMob/CIB بسبب الصيانة البنكية في الجزائر.
-      </div>
-
-      <form id="checkoutForm">
-        <div class="field">
-          <label for="custName">الاسم الكامل</label>
-          <input id="custName" type="text" required placeholder="مثال: أمين بن علي" autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="custPhone">رقم الهاتف / واتساب</label>
-          <input id="custPhone" type="tel" required placeholder="05 / 06 / 07 ..." autocomplete="tel" />
-        </div>
-        <div class="field">
-          <label for="custNote">ملاحظة إضافية (اختياري)</label>
-          <input id="custNote" type="text" placeholder="مثال: نوع الجهاز أو الإيميل إن وجد" />
-        </div>
-
-        <div class="summary">
-          <div class="sum-row"><span>الخدمة:</span><strong id="sumService">-</strong></div>
-          <div class="sum-row"><span>الباقة:</span><strong id="sumPlan">-</strong></div>
-          <div class="sum-row" id="sumFeeRow" style="display:none;"><span>رسوم Flexy (20%):</span><strong id="sumFee">0 DA</strong></div>
-          <div class="sum-row total"><span>المجموع النهائي:</span><span id="sumTotal">0 DA</span></div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب عبر واتساب ←</button>
-      </form>
-
-      <div class="confirm-box" id="confirmBox">
-        <div style="font-weight:900;font-size:15px;">✅ تم تسجيل طلبك بنجاح!</div>
-        <div class="order-id" id="confirmCode">MS-000000-0000</div>
-        <div style="font-size:12.5px;color:#cbd5f5;">إذا لم يُفتح واتساب تلقائياً، اضغط على الزر أسفله لإرسال الطلب:</div>
-        <a id="waFallback" class="wa-btn" href="#" target="_blank" rel="noopener">فتح واتساب الآن</a>
-      </div>
-    </section>
-
-    <!-- Customer Comments Proof -->
-    <section class="card">
-      <div class="proof-title">تعليقاتكم 🙏🏼</div>
-      <div class="proof-strip" id="proofStrip"></div>
-    </section>
-  </main>
-
-  <!-- Sticky Bottom CTA Bar -->
-  <div class="sticky-bar">
-    <div class="sticky-inner">
-      <button type="button" class="sticky-cta" id="stickyCta">اطلب الآن</button>
-      <div class="sticky-info">
-        <div class="sticky-code" id="stickyCode">NFLX</div>
-        <div class="sticky-price" id="stickyPrice">800 DA</div>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-dot"></span><span>Monsieur Sub</span></a>
+  <a class="back-link" href="/">← كل الخدمات</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-top"><span class="code-pill" id="pCode">NFLX</span><span class="stock-pill">● متوفر للتفعيل الفوري</span></div>
+    <h1 id="pTitle">اشتراك Netflix 4K</h1>
+    <p class="hero-sub" id="pSub">جودة فائقة مع ضمان كامل طوال المدة.</p>
+    <div class="trust-row"><span class="trust-chip">⚡ تفعيل خلال دقائق</span><span class="trust-chip">🛡️ ضمان كامل</span><span class="trust-chip">🇩🇿 دفع محلي 0% رسوم</span></div>
+    <ul class="features" id="pFeatures"></ul>
+  </section>
+  <section class="card">
+    <div class="card-title"><span>1. اختر الباقة والمدة</span><span class="daily-badge" id="dailyPill">26 DA / يومياً</span></div>
+    <div class="seg-grid" id="variantTabs" style="display:none;"></div>
+    <div class="plans-grid" id="plansGrid"></div>
+    <div id="screensWrap" style="display:none;">
+      <div style="font-size:12.5px;font-weight:800;color:#cbd5f5;margin-top:12px;">عدد الشاشات:</div>
+      <div class="screens-row" id="screensRow">
+        <button type="button" class="scr-btn active" data-scr="1">1 شاشة</button>
+        <button type="button" class="scr-btn" data-scr="2">2 شاشات</button>
+        <button type="button" class="scr-btn" data-scr="3">3 شاشات</button>
       </div>
     </div>
+  </section>
+  <section class="card" id="order-form">
+    <div class="card-title"><span>2. إتمام الطلب السريع</span></div>
+    <div class="pay-grid" id="payGrid">
+      <button type="button" class="pay-btn active" data-pay="baridimob"><span class="pay-name">BaridiMob</span><span class="pay-fee">بدون رسوم (0%)</span></button>
+      <button type="button" class="pay-btn" data-pay="ccp"><span class="pay-name">CCP</span><span class="pay-fee">بدون رسوم (0%)</span></button>
+      <button type="button" class="pay-btn" data-pay="cib"><span class="pay-name">CIB / EDAHABIA</span><span class="pay-fee">بدون رسوم (0%)</span></button>
+      <button type="button" class="pay-btn" data-pay="flexy"><span class="pay-name">Flexy</span><span class="pay-fee warn" id="flexyLabel">+20% رسوم</span></button>
+      <button type="button" class="pay-btn" data-pay="visa"><span class="pay-name">Visa / Mastercard</span><span class="pay-fee">بدون رسوم (0%)</span></button>
+      <button type="button" class="pay-btn" data-pay="usdt"><span class="pay-name">USDT</span><span class="pay-fee">بدون رسوم (0%)</span></button>
+    </div>
+    <div class="rip-box show" id="ripBox">
+      <div><div style="font-size:11px;color:#9aa4c2;">حساب BaridiMob (RIP):</div><div class="rip-code">00799999002368124450</div></div>
+      <button type="button" class="copy-btn" id="copyRipBtn">نسخ RIP</button>
+    </div>
+    <div class="night-note" id="nightNote">⏰ ملاحظة: بين 00:00 و03:00 ليلاً قد تتأخر تحويلات BaridiMob/CIB بسبب الصيانة البنكية.</div>
+    <form id="checkoutForm">
+      <div class="field"><label for="custName">الاسم الكامل</label><input id="custName" type="text" required placeholder="مثال: أمين بن علي" autocomplete="name"/></div>
+      <div class="field"><label for="custPhone">رقم الهاتف / واتساب</label><input id="custPhone" type="tel" required placeholder="05 / 06 / 07 ..." autocomplete="tel"/></div>
+      <div class="field"><label for="custNote">ملاحظة إضافية (اختياري)</label><input id="custNote" type="text" placeholder="مثال: نوع الجهاز أو الإيميل إن وجد"/></div>
+      <div class="summary">
+        <div class="sum-row"><span>الخدمة:</span><strong id="sumService">-</strong></div>
+        <div class="sum-row"><span>الباقة:</span><strong id="sumPlan">-</strong></div>
+        <div class="sum-row" id="sumFeeRow" style="display:none;"><span>رسوم Flexy (20%):</span><strong id="sumFee">0 DA</strong></div>
+        <div class="sum-row total"><span>المجموع النهائي:</span><span id="sumTotal">0 DA</span></div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب عبر واتساب ←</button>
+    </form>
+    <div class="confirm-box" id="confirmBox">
+      <div style="font-weight:900;font-size:15px;">✅ تم تسجيل طلبك بنجاح!</div>
+      <div class="order-id" id="confirmCode">MS-000000-0000</div>
+      <div style="font-size:12.5px;color:#cbd5f5;">إذا لم يُفتح واتساب تلقائياً، اضغط الزر:</div>
+      <a id="waFallback" class="wa-btn" href="#" target="_blank" rel="noopener">فتح واتساب الآن</a>
+    </div>
+  </section>
+  <section class="card">
+    <div class="proof-title">تعليقاتكم 🙏🏼</div>
+    <div class="proof-strip" id="proofStrip"></div>
+  </section>
+</main>
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <button type="button" class="sticky-cta" id="stickyCta">اطلب الآن</button>
+    <div class="sticky-info"><div class="sticky-code" id="stickyCode">NFLX</div><div class="sticky-price" id="stickyPrice">800 DA</div></div>
   </div>
+</div>
+<script>
+const WA="213555862000",RIP="00799999002368124450";
+const PRODUCTS={
+  "nflx":{code:"NFLX",name:"Netflix 4K Ultra HD",subtitle:"بروفايل خاص مع رمز PIN، ضمان كامل وتفعيل فوري.",accent:"#e50914",hasScreens:true,
+    features:["بروفايل خاص برمز PIN (مستخدم واحد)","جودة 4K Ultra HD + ترجمة عربية","ضمان كامل طوال مدة الاشتراك","تفعيل سريع خلال دقائق"],
+    variants:[
+      {label:"للتلفاز (Smart TV)",plans:[{label:"شهر واحد",days:30,price:800},{label:"شهران",days:60,price:1300},{label:"3 أشهر",days:90,price:2000,tag:"الأكثر طلباً"},{label:"6 أشهر",days:180,price:3900},{label:"سنة كاملة",days:365,price:5500,tag:"أفضل توفير"}]},
+      {label:"للهاتف / الحاسوب",plans:[{label:"شهر واحد",days:30,price:500},{label:"شهران",days:60,price:900},{label:"3 أشهر",days:90,price:1300,tag:"الأكثر طلباً"},{label:"6 أشهر",days:180,price:2000},{label:"سنة كاملة",days:365,price:3900,tag:"أفضل توفير"}]}
+    ]},
+  "spt":{code:"SPT",name:"Spotify Premium",subtitle:"موسيقى بدون إعلانات مع تحميل أوفلاين على حسابك الشخصي.",accent:"#1db954",
+    features:["تفعيل على حسابك الشخصي","بدون إعلانات + تحميل أوفلاين","جودة صوت عالية جداً","ضمان كامل طوال المدة"],
+    variants:[{label:"حساب فردي",plans:[{label:"3 أشهر",days:90,price:3500,tag:"الأكثر طلباً"},{label:"6 أشهر",days:180,price:5500,tag:"أفضل توفير"}]}]},
+  "te-od":{code:"TE-OD",name:"TOD TV الرياضي والترفيهي",subtitle:"دوري أبطال أوروبا والدوريات الكبرى وأقوى الأفلام بجودة Full HD.",accent:"#8b5cf6",
+    features:["بث مباشر لقنوات الرياضة الكبرى","جودة Full HD ثابتة بدون تقطيع","يعمل على التلفاز والهاتف والحاسوب","ضمان كامل طوال المدة"],
+    variants:[
+      {label:"شاشة Full HD",plans:[{label:"3 أشهر",days:90,price:2500},{label:"6 أشهر",days:180,price:4500,tag:"الأكثر طلباً"},{label:"سنة كاملة",days:365,price:8500,tag:"أفضل توفير"}]},
+      {label:"حساب كامل Full HD",plans:[{label:"3 أشهر",days:90,price:4500},{label:"6 أشهر",days:180,price:8500,tag:"الأكثر طلباً"},{label:"سنة كاملة",days:365,price:13000,tag:"أفضل توفير"}]}
+    ]},
+  "show1001":{code:"SHOW1001",name:"Showflix 1001",subtitle:"مكتبة ضخمة من أحدث الأفلام والمسلسلات والأنمي المترجم.",accent:"#f59e0b",
+    features:["أحدث الأفلام والمسلسلات والأنمي","تجربة 24 ساعة بـ 100 دج (بدون رسوم فليكسي)","تطبيق سريع على الهاتف والتلفاز","تفعيل فوري ودعم متواصل"],
+    variants:[{label:"اشتراك Showflix",plans:[{label:"تجربة 24 ساعة",days:1,price:100,noFlexyFee:true,tag:"جرّب أولاً"},{label:"شهر واحد",days:30,price:850},{label:"3 أشهر",days:90,price:1850,tag:"الأكثر طلباً"},{label:"سنة كاملة",days:365,price:4500,tag:"أفضل توفير"}]}]},
+  "gm-ni":{code:"GM-NI",name:"Gemini Plus",subtitle:"أحدث قدرات الذكاء الاصطناعي من Google للدراسة والعمل.",accent:"#38bdf8",
+    features:["وصول لأقوى نماذج الذكاء الاصطناعي","أدوات متقدمة للكتابة والبرمجة","تفعيل رسمي ومضمون","دعم فني طوال المدة"],
+    variants:[{label:"باقة 6 أشهر",plans:[{label:"6 أشهر",days:180,price:1900,tag:"عرض مميز"}]}]},
+  "neo":{code:"NEO",name:"IPTV Neo 4K Pro",subtitle:"آلاف القنوات الرياضية والترفيهية + مكتبة VOD ضخمة بجودة 4K.",accent:"#06b6d4",
+    features:["قنوات رياضية وترفيهية بدون تقطيع","مكتبة أفلام ومسلسلات محدثة يومياً","Smart TV وTV Box والهاتف والحاسوب","دعم فني للتثبيت خطوة بخطوة"],
+    variants:[{label:"Neo 4K Pro",plans:[{label:"شهر واحد",days:30,price:1000},{label:"3 أشهر",days:90,price:2000},{label:"6 أشهر",days:180,price:3000,tag:"الأكثر طلباً"},{label:"سنة كاملة",days:365,price:4200,tag:"أفضل توفير"}]}]},
+  "prm-v":{code:"PRM-V",name:"Prime Video",subtitle:"مسلسلات وأفلام Prime Originals الحصرية بجودة 4K.",accent:"#00a8e1",
+    features:["أعمال حصرية بجودة 4K HDR","ترجمة عربية كاملة","يعمل على التلفاز والهاتف والحاسوب","ضمان كامل طوال المدة"],
+    variants:[{label:"Prime Video",plans:[{label:"شهر واحد",days:30,price:500},{label:"3 أشهر",days:90,price:1200,tag:"الأكثر طلباً"},{label:"6 أشهر",days:180,price:2200},{label:"سنة كاملة",days:365,price:4000,tag:"أفضل توفير"}]}]},
+  "sh-vip":{code:"SH-VIP",name:"Shahid VIP",subtitle:"أقوى المسلسلات والأفلام العربية الحصرية بدون إعلانات.",accent:"#10b981",
+    features:["مسلسلات وأفلام عربية قبل العرض","مشاهدة بدون إعلانات وبجودة عالية","يعمل على التلفاز والهاتف والحاسوب","ضمان كامل طوال المدة"],
+    variants:[{label:"Shahid VIP",plans:[{label:"شهر واحد",days:30,price:700},{label:"3 أشهر",days:90,price:1800,tag:"الأكثر طلباً"},{label:"6 أشهر",days:180,price:3200},{label:"سنة كاملة",days:365,price:5500,tag:"أفضل توفير"}]}]}
+};
+const PAY_LABELS={baridimob:"BaridiMob",ccp:"CCP",cib:"CIB / EDAHABIA",flexy:"Flexy",visa:"Visa / Mastercard",usdt:"USDT"};
+const qs=new URLSearchParams(location.search);
+const slug=(qs.get("s")||location.pathname.replace(/^\/+|\/+$/g,"").replace(/\.html$/i,"")||"nflx").toLowerCase();
+const P=PRODUCTS[slug]||PRODUCTS["nflx"];
+const S={v:0,p:0,scr:1,pay:"baridimob"};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("en-US")+" DA";
+const getV=()=>P.variants[S.v];
+const getP=()=>getV().plans[S.p]||getV().plans[0];
 
-  <script>
-    const WHATSAPP_NUM = "213555862000";
-    const RIP_NUM = "00799999002368124450";
+document.title="Monsieur Sub — "+P.code;
+document.documentElement.style.setProperty("--ac",P.accent);
+$("pCode").textContent=P.code;$("pTitle").textContent=P.name;$("pSub").textContent=P.subtitle;$("stickyCode").textContent=P.code;
+$("pFeatures").innerHTML=P.features.map(f=>`<li>${f}</li>`).join("");
+if(P.hasScreens)$("screensWrap").style.display="block";
+if(typeof fbq==="function")fbq("track","ViewContent",{content_name:P.code,content_ids:[slug],content_type:"product",currency:"DZD"});
 
-    /* ===== إعدادات جميع المنتجات (يمكنك تعديل أي سعر من هنا بسهولة) ===== */
-    const PRODUCTS = {
-      "nflx": {
-        code: "NFLX",
-        name: "Netflix 4K Ultra HD",
-        subtitle: "بروفايل خاص مع رمز PIN، ضمان كامل طوال المدة وتفعيل فوري.",
-        accent: "#e50914",
-        hasScreens: true,
-        features: [
-          "بروفايل خاص محمي برمز PIN (مستخدم واحد)",
-          "جودة 4K Ultra HD + ترجمة عربية",
-          "ضمان كامل طوال مدة الاشتراك",
-          "تفعيل سريع خلال دقائق عبر واتساب"
-        ],
-        variants: [
-          {
-            id: "tv", label: "للتلفاز (Smart TV)",
-            plans: [
-              { label: "شهر واحد", days: 30, price: 800 },
-              { label: "شهران", days: 60, price: 1300 },
-              { label: "3 أشهر", days: 90, price: 2000, tag: "الأكثر طلباً" },
-              { label: "6 أشهر", days: 180, price: 3900 },
-              { label: "سنة كاملة", days: 365, price: 5500, tag: "أفضل توفير" }
-            ]
-          },
-          {
-            id: "mobile", label: "للهاتف / الحاسوب",
-            plans: [
-              { label: "شهر واحد", days: 30, price: 500 },
-              { label: "شهران", days: 60, price: 900 },
-              { label: "3 أشهر", days: 90, price: 1300, tag: "الأكثر طلباً" },
-              { label: "6 أشهر", days: 180, price: 2000 },
-              { label: "سنة كاملة", days: 365, price: 3900, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      },
-"spt": {
-        code: "SPT",
-        name: "Spotify Premium",
-        subtitle: "موسيقى بدون إعلانات مع تحميل أوفلاين على حسابك الشخصي.",
-        accent: "#1db954",
-        features: [
-          "تفعيل على حسابك الشخصي بدون فقدان القوائم",
-          "استماع بدون إعلانات + تحميل أوفلاين",
-          "جودة صوت عالية جداً",
-          "ضمان كامل طوال مدة الاشتراك"
-        ],
-        variants: [
-          {
-            id: "individual", label: "حساب فردي Premium",
-            plans: [
-              { label: "3 أشهر", days: 90, price: 3500, tag: "الأكثر طلباً" },
-              { label: "6 أشهر", days: 180, price: 5500, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      },
-      "te-od": {
-        code: "TE-OD",
-        name: "TOD TV الرياضي والترفيهي",
-        subtitle: "تابع دوري أبطال أوروبا، الدوريات الكبرى، وأقوى الأفلام بجودة Full HD.",
-        accent: "#8b5cf6",
-        features: [
-          "بث مباشر لقنوات الرياضة والبطولات الكبرى",
-          "جودة Full HD ثابتة بدون تقطيع",
-          "يعمل على التلفاز والهاتف والحاسوب",
-          "ضمان كامل طوال مدة الاشتراك"
-        ],
-        variants: [
-          {
-            id: "screen", label: "شاشة Full HD",
-            plans: [
-              { label: "3 أشهر", days: 90, price: 2500 },
-              { label: "6 أشهر", days: 180, price: 4500, tag: "الأكثر طلباً" },
-              { label: "سنة كاملة", days: 365, price: 8500, tag: "أفضل توفير" }
-            ]
-          },
-          {
-            id: "full", label: "حساب كامل Full HD",
-            plans: [
-              { label: "3 أشهر", days: 90, price: 4500 },
-              { label: "6 أشهر", days: 180, price: 8500, tag: "الأكثر طلباً" },
-              { label: "سنة كاملة", days: 365, price: 13000, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      },
-      "show1001": {
-        code: "SHOW1001",
-        name: "Showflix 1001",
-        subtitle: "مكتبة ضخمة من أحدث الأفلام، المسلسلات، والأنمي المترجم.",
-        accent: "#f59e0b",
-        features: [
-          "أحدث الأفلام والمسلسلات والأنمي المترجم",
-          "تجربة 24 ساعة بـ 100 دج فقط (بدون رسوم فليكسي)",
-          "تطبيق سريع وسهل على الهاتف والتلفاز",
-          "تفعيل فوري ودعم فني متواصل"
-        ],
-        variants: [
-          {
-            id: "std", label: "اشتراك Showflix",
-            plans: [
-              { label: "تجربة 24 ساعة", days: 1, price: 100, noFlexyFee: true, tag: "جرّب أولاً" },
-              { label: "شهر واحد", days: 30, price: 850 },
-              { label: "3 أشهر", days: 90, price: 1850, tag: "الأكثر طلباً" },
-              { label: "سنة كاملة", days: 365, price: 4500, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      },
-      "gm-ni": {
-        code: "GM-NI",
-        name: "Gemini Plus",
-        subtitle: "استفد من أحدث قدرات الذكاء الاصطناعي من Google للدراسة والعمل.",
-        accent: "#38bdf8",
-        features: [
-          "وصول لأقوى نماذج الذكاء الاصطناعي",
-          "سرعة عالية وأدوات متقدمة للكتابة والبرمجة",
-          "تفعيل رسمي ومضمون",
-          "دعم فني طوال مدة الاشتراك"
-        ],
-        variants: [
-          {
-            id: "plus", label: "باقة 6 أشهر",
-            plans: [
-              { label: "6 أشهر", days: 180, price: 1900, tag: "عرض مميز" }
-            ]
-          }
-        ]
-      },
-      "neo": {
-        code: "NEO",
-        name: "IPTV Neo 4K Pro",
-        subtitle: "آلاف القنوات الرياضية والترفيهية العالمية + مكتبة VOD ضخمة بجودة 4K.",
-        accent: "#06b6d4",
-        features: [
-          "قنوات رياضية وترفيهية عالمية بدون تقطيع",
-          "مكتبة أفلام ومسلسلات محدثة يومياً",
-          "يعمل على Smart TV، TV Box، الهاتف والحاسوب",
-          "دعم فني للمساعدة في التثبيت خطوة بخطوة"
-        ],
-        variants: [
-          {
-            id: "neo", label: "اشتراك Neo 4K Pro",
-            plans: [
-              { label: "شهر واحد", days: 30, price: 1000 },
-              { label: "3 أشهر", days: 90, price: 2000 },
-              { label: "6 أشهر", days: 180, price: 3000, tag: "الأكثر طلباً" },
-              { label: "سنة كاملة", days: 365, price: 4200, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      },
-      "prm-v": {
-        code: "PRM-V",
-        name: "Prime Video",
-        subtitle: "مسلسلات وأفلام Prime Originals الحصرية بجودة 4K وترجمة عربية.",
-        accent: "#00a8e1",
-        features: [
-          "أعمال حصرية وأفلام عالمية بجودة 4K HDR",
-          "ترجمة عربية كاملة",
-          "يعمل على التلفاز والهاتف والحاسوب",
-          "ضمان كامل طوال مدة الاشتراك"
-        ],
-        variants: [
-          {
-            id: "std", label: "اشتراك Prime Video",
-            plans: [
-              { label: "شهر واحد", days: 30, price: 500 },
-              { label: "3 أشهر", days: 90, price: 1200, tag: "الأكثر طلباً" },
-              { label: "6 أشهر", days: 180, price: 2200 },
-              { label: "سنة كاملة", days: 365, price: 4000, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      },
-      "sh-vip": {
-        code: "SH-VIP",
-        name: "Shahid VIP",
-        subtitle: "أقوى المسلسلات والأفلام العربية الحصرية بدون إعلانات.",
-        accent: "#10b981",
-        features: [
-          "مسلسلات وأفلام عربية حصرية قبل العرض",
-          "مشاهدة بدون فواصل إعلانية وبجودة عالية",
-          "يعمل على التلفاز والهاتف والحاسوب",
-          "ضمان كامل طوال مدة الاشتراك"
-        ],
-        variants: [
-          {
-            id: "vip", label: "باقة VIP",
-            plans: [
-              { label: "شهر واحد", days: 30, price: 700 },
-              { label: "3 أشهر", days: 90, price: 1800, tag: "الأكثر طلباً" },
-              { label: "6 أشهر", days: 180, price: 3200 },
-              { label: "سنة كاملة", days: 365, price: 5500, tag: "أفضل توفير" }
-            ]
-          }
-        ]
-      }
-    };
-
-    const PAY_LABELS = {
-      baridimob: "BaridiMob",
-      ccp: "CCP",
-      cib: "CIB / EDAHABIA",
-      flexy: "Flexy",
-      visa: "Visa / Mastercard",
-      usdt: "USDT"
-    };
-
-    const qs = new URLSearchParams(location.search);
-    const pathSlug = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "");
-    const slug = (qs.get("s") || pathSlug || "nflx").toLowerCase();
-    const product = PRODUCTS[slug] || PRODUCTS["nflx"];
-
-    const state = {
-      variantIdx: 0,
-      planIdx: 0,
-      screens: 1,
-      payment: "baridimob"
-    };
-
-    document.title = `Monsieur Sub — ${product.code}`;
-    document.documentElement.style.setProperty("--accent", product.accent);
-    document.getElementById("pCode").textContent = product.code;
-    document.getElementById("pTitle").textContent = product.name;
-    document.getElementById("pSub").textContent = product.subtitle;
-    document.getElementById("stickyCode").textContent = product.code;
-    document.getElementById("pFeatures").innerHTML = product.features.map(f => `<li>${f}</li>`).join("");
-
-    if (product.hasScreens) {
-      document.getElementById("screensWrap").style.display = "block";
-    }
-
-    if (typeof fbq === "function") {
-      fbq("track", "ViewContent", {
-        content_name: product.code,
-        content_ids: [slug],
-        content_type: "product",
-        currency: "DZD"
-      });
-    }
-
-    function fmt(n) { return Number(n).toLocaleString("en-US") + " DA"; }
-    function getVariant() { return product.variants[state.variantIdx]; }
-    function getPlan() { return getVariant().plans[state.planIdx] || getVariant().plans[0]; }
-
-    function renderVariants() {
-      const wrap = document.getElementById("variantTabs");
-      if (product.variants.length <= 1) { wrap.style.display = "none"; return; }
-      wrap.style.display = "grid";
-      wrap.innerHTML = product.variants.map((v, i) => `
-        <button type="button" class="seg-btn ${i === state.variantIdx ? "active" : ""}" data-v="${i}">${v.label}</button>
-      `).join("");
-      wrap.querySelectorAll(".seg-btn").forEach(btn => {
-        btn.onclick = () => {
-          state.variantIdx = Number(btn.dataset.v);
-          state.planIdx = 0;
-          renderVariants();
-          renderPlans();
-          updateTotals();
-        };
-      });
-    }
-
-    function renderPlans() {
-      const grid = document.getElementById("plansGrid");
-      const plans = getVariant().plans;
-      grid.innerHTML = plans.map((p, i) => {
-        const mult = product.hasScreens ? state.screens : 1;
-        const pTotal = p.price * mult;
-        const perDay = Math.max(1, Math.round(pTotal / p.days));
-        return `
-          <button type="button" class="plan-btn ${i === state.planIdx ? "active" : ""}" data-p="${i}">
-            ${p.tag ? `<span class="plan-tag">${p.tag}</span>` : ""}
-            <span class="plan-dur">${p.label}</span>
-            <span class="plan-price">${fmt(pTotal)}</span>
-            <span class="plan-sub">≈ ${perDay} DA / يومياً</span>
-          </button>
-        `;
-      }).join("");
-      grid.querySelectorAll(".plan-btn").forEach(btn => {
-        btn.onclick = () => {
-          state.planIdx = Number(btn.dataset.p);
-          renderPlans();
-          updateTotals();
-        };
-      });
-    }
-
-    function updateTotals() {
-      const v = getVariant();
-      const p = getPlan();
-      const mult = product.hasScreens ? state.screens : 1;
-      const base = p.price * mult;
-      const isFlexy = state.payment === "flexy";
-      const fee = (isFlexy && !p.noFlexyFee) ? Math.round(base * 0.2) : 0;
-      const total = base + fee;
-      const perDay = Math.max(1, Math.round(base / p.days));
-
-      document.getElementById("dailyPill").textContent = `${perDay} DA / يومياً`;
-      document.getElementById("flexyLabel").textContent = p.noFlexyFee ? "بدون رسوم للتجربة" : "+20% رسوم";
-      document.getElementById("sumService").textContent = product.name + (product.variants.length > 1 ? ` (${v.label})` : "");
-      document.getElementById("sumPlan").textContent = p.label + (product.hasScreens ? ` × ${state.screens} شاشة` : "");
-      document.getElementById("sumFeeRow").style.display = fee > 0 ? "flex" : "none";
-      document.getElementById("sumFee").textContent = fmt(fee);
-      document.getElementById("sumTotal").textContent = fmt(total);
-      document.getElementById("stickyPrice").textContent = fmt(total);
-    }
-
-    document.querySelectorAll("#screensRow .scr-btn").forEach(btn => {
-      btn.onclick = () => {
-        state.screens = Number(btn.dataset.scr);
-        document.querySelectorAll("#screensRow .scr-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderPlans();
-        updateTotals();
-      };
-    });
-
-    document.querySelectorAll("#payGrid .pay-btn").forEach(btn => {
-      btn.onclick = () => {
-        state.payment = btn.dataset.pay;
-        document.querySelectorAll("#payGrid .pay-btn").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("ripBox").classList.toggle("show", state.payment === "baridimob");
-        updateTotals();
-      };
-    });
-
-    document.getElementById("copyRipBtn").onclick = async function () {
-      try { await navigator.clipboard.writeText(RIP_NUM); } catch {}
-      this.textContent = "تم النسخ ✓";
-      setTimeout(() => { this.textContent = "نسخ RIP"; }, 1800);
-    };
-
-    const dzHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Algiers", hour: "2-digit", hour12: false }).format(new Date()));
-    if (dzHour >= 0 && dzHour < 3) document.getElementById("nightNote").classList.add("show");
-
-    try {
-      const saved = JSON.parse(localStorage.getItem("monsieurSubCustomerV1") || "{}");
-      if (saved.name) document.getElementById("custName").value = saved.name;
-      if (saved.phone) document.getElementById("custPhone").value = saved.phone;
-    } catch {}
-
-    const proofStrip = document.getElementById("proofStrip");
-    for (let i = 1; i <= 9; i++) {
-      const img = document.createElement("img");
-      img.src = `/comments/${i}.jpg`;
-      img.alt = `رأي زبون ${i}`;
-      img.loading = "lazy";
-      img.onerror = () => img.remove();
-      proofStrip.appendChild(img);
-    }
-
-    document.getElementById("stickyCta").onclick = () => {
-      const formEl = document.getElementById("order-form");
-      formEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(() => document.getElementById("custName").focus({ preventScroll: true }), 450);
-    };
-
-    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "جاري تجهيز طلبك...";
-
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const note = document.getElementById("custNote").value.trim();
-
-      try { localStorage.setItem("monsieurSubCustomerV1", JSON.stringify({ name, phone })); } catch {}
-
-      const v = getVariant();
-      const p = getPlan();
-      const mult = product.hasScreens ? state.screens : 1;
-      const base = p.price * mult;
-      const fee = (state.payment === "flexy" && !p.noFlexyFee) ? Math.round(base * 0.2) : 0;
-      const total = base + fee;
-
-      const orderCode = "MS-" + String(Date.now()).slice(-6) + "-" + Math.floor(1000 + Math.random() * 9000);
-      const itemDesc = `${product.name}${product.variants.length > 1 ? " - " + v.label : ""} | ${p.label}${product.hasScreens ? " × " + state.screens + " شاشة" : ""}`;
-      const payLabel = PAY_LABELS[state.payment] || state.payment;
-
-      if (typeof fbq === "function") {
-        fbq("track", "Lead", { content_name: product.code, value: total, currency: "DZD" });
-      }
-
-      try {
-        await Promise.race([
-          fetch("/api/notify-telegram", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              orderCode,
-              customerName: name,
-              customerPhone: phone,
-              paymentMethod: payLabel,
-              total,
-              note,
-              source: `landing:${product.code}`,
-              items: [{ name: itemDesc, qty: 1, price: total }]
-            })
-          }),
-          new Promise(res => setTimeout(res, 1800))
-        ]);
-      } catch {}
-
-      const msg = [
-        `سلام عليكم، أريد تأكيد طلبي من Monsieur Sub:`,
-        `🔖 رقم الطلب: ${orderCode}`,
-        `📦 الخدمة: ${itemDesc}`,
-        `💳 طريقة الدفع: ${payLabel}`,
-        `💰 المجموع: ${fmt(total)}`,
-        `👤 الاسم: ${name}`,
-        `📱 الهاتف: ${phone}`,
-        note ? `📝 ملاحظة: ${note}` : ""
-      ].filter(Boolean).join("\n");
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
-      document.getElementById("confirmCode").textContent = orderCode;
-      document.getElementById("waFallback").href = waUrl;
-      document.getElementById("confirmBox").classList.add("show");
-
-      btn.disabled = false;
-      btn.textContent = "تأكيد الطلب عبر واتساب ←";
-      window.location.href = waUrl;
-    });
-
-    renderVariants();
-    renderPlans();
-    updateTotals();
-  </script>
+function renderV(){
+  const w=$("variantTabs");
+  if(P.variants.length<=1){w.style.display="none";return;}
+  w.style.display="grid";
+  w.innerHTML=P.variants.map((v,i)=>`<button type="button" class="seg-btn ${i===S.v?"active":""}" data-v="${i}">${v.label}</button>`).join("");
+  w.querySelectorAll(".seg-btn").forEach(b=>b.onclick=()=>{S.v=+b.dataset.v;S.p=0;renderV();renderP();upd();});
+}
+function renderP(){
+  const g=$("plansGrid"),m=P.hasScreens?S.scr:1;
+  g.innerHTML=getV().plans.map((p,i)=>{
+    const t=p.price*m,d=Math.max(1,Math.round(t/p.days));
+    return `<button type="button" class="plan-btn ${i===S.p?"active":""}" data-p="${i}">${p.tag?`<span class="plan-tag">${p.tag}</span>`:""}<span class="plan-dur">${p.label}</span><span class="plan-price">${fmt(t)}</span><span class="plan-sub">≈ ${d} DA / يومياً</span></button>`;
+  }).join("");
+  g.querySelectorAll(".plan-btn").forEach(b=>b.onclick=()=>{S.p=+b.dataset.p;renderP();upd();});
+}
+function upd(){
+  const v=getV(),p=getP(),m=P.hasScreens?S.scr:1,base=p.price*m;
+  const fee=(S.pay==="flexy"&&!p.noFlexyFee)?Math.round(base*0.2):0,tot=base+fee,d=Math.max(1,Math.round(base/p.days));
+  $("dailyPill").textContent=d+" DA / يومياً";
+  $("flexyLabel").textContent=p.noFlexyFee?"بدون رسوم للتجربة":"+20% رسوم";
+  $("sumService").textContent=P.name+(P.variants.length>1?` (${v.label})`:"");
+  $("sumPlan").textContent=p.label+(P.hasScreens?` × ${S.scr} شاشة`:"");
+  $("sumFeeRow").style.display=fee>0?"flex":"none";
+  $("sumFee").textContent=fmt(fee);
+  $("sumTotal").textContent=fmt(tot);
+  $("stickyPrice").textContent=fmt(tot);
+}
+document.querySelectorAll("#screensRow .scr-btn").forEach(b=>b.onclick=()=>{
+  S.scr=+b.dataset.scr;
+  document.querySelectorAll("#screensRow .scr-btn").forEach(x=>x.classList.toggle("active",x===b));
+  renderP();upd();
+});
+document.querySelectorAll("#payGrid .pay-btn").forEach(b=>b.onclick=()=>{
+  S.pay=b.dataset.pay;
+  document.querySelectorAll("#payGrid .pay-btn").forEach(x=>x.classList.toggle("active",x===b));
+  $("ripBox").classList.toggle("show",S.pay==="baridimob");
+  upd();
+});
+$("copyRipBtn").onclick=async function(){try{await navigator.clipboard.writeText(RIP);}catch{}this.textContent="تم النسخ ✓";setTimeout(()=>this.textContent="نسخ RIP",1800);};
+const hr=+new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Algiers",hour:"2-digit",hour12:false}).format(new Date());
+if(hr>=0&&hr<3)$("nightNote").classList.add("show");
+try{const sv=JSON.parse(localStorage.getItem("monsieurSubCustomerV1")||"{}");if(sv.name)$("custName").value=sv.name;if(sv.phone)$("custPhone").value=sv.phone;}catch{}
+for(let i=1;i<=9;i++){const img=document.createElement("img");img.src=`/comments/${i}.jpg`;img.alt=`رأي زبون ${i}`;img.loading="lazy";img.onerror=()=>img.remove();$("proofStrip").appendChild(img);}
+$("stickyCta").onclick=()=>{$("order-form").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("custName").focus({preventScroll:true}),450);};
+$("checkoutForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("submitBtn");btn.disabled=true;btn.textContent="جاري تجهيز طلبك...";
+  const name=$("custName").value.trim(),phone=$("custPhone").value.trim(),note=$("custNote").value.trim();
+  try{localStorage.setItem("monsieurSubCustomerV1",JSON.stringify({name,phone}));}catch{}
+  const v=getV(),p=getP(),m=P.hasScreens?S.scr:1,base=p.price*m;
+  const fee=(S.pay==="flexy"&&!p.noFlexyFee)?Math.round(base*0.2):0,tot=base+fee;
+  const code="MS-"+String(Date.now()).slice(-6)+"-"+Math.floor(1000+Math.random()*9000);
+  const desc=`${P.name}${P.variants.length>1?" - "+v.label:""} | ${p.label}${P.hasScreens?" × "+S.scr+" شاشة":""}`;
+  const payL=PAY_LABELS[S.pay]||S.pay;
+  if(typeof fbq==="function")fbq("track","Lead",{content_name:P.code,value:tot,currency:"DZD"});
+  try{await Promise.race([fetch("/api/notify-telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderCode:code,customerName:name,customerPhone:phone,paymentMethod:payL,total:tot,note,source:"landing:"+P.code,items:[{name:desc,qty:1,price:tot}]})}),new Promise(r=>setTimeout(r,1800))]);}catch{}
+  const msg=[`سلام عليكم، أريد تأكيد طلبي من Monsieur Sub:`,`🔖 رقم الطلب: ${code}`,`📦 الخدمة: ${desc}`,`💳 طريقة الدفع: ${payL}`,`💰 المجموع: ${fmt(tot)}`,`👤 الاسم: ${name}`,`📱 الهاتف: ${phone}`,note?`📝 ملاحظة: ${note}`:""].filter(Boolean).join("\n");
+  const wa=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  $("confirmCode").textContent=code;$("waFallback").href=wa;$("confirmBox").classList.add("show");
+  btn.disabled=false;btn.textContent="تأكيد الطلب عبر واتساب ←";
+  window.location.href=wa;
+});
+renderV();renderP();upd();
+</script>
 </body>
 </html>
+    
