@@ -3979,5 +3979,67 @@ if (tabs && !document.getElementById("adminCommentsTab")) {
   handleHash();
 })();
 </script>
+  <!-- الشريط السفلي الثابت للطلب السريع -->
+<style>
+.ms-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:38;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.14);display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .28s ease}
+.ms-sticky-cta.show{transform:translateY(0)}
+.ms-sticky-info{text-align:start;line-height:1.25}
+.ms-sticky-info small{display:block;font-size:11px;color:#94a3b8;font-weight:700}
+.ms-sticky-info strong{font:800 20px var(--latin);color:#fff}
+.ms-sticky-btn{flex:1;max-width:230px;height:46px;border-radius:13px;background:linear-gradient(135deg,#00c6ff,#3b82f6,#7c3aed);color:#fff;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px -8px rgba(59,130,246,.65)}
+body.modal-open .ms-sticky-cta{transform:translateY(110%)!important;pointer-events:none}
+@media(max-width:740px){
+  .ms-sticky-cta{display:flex}
+  body.has-sticky .floating-help{bottom:78px}
+  body.has-sticky .sales-toast{bottom:78px}
+}
+</style>
+<div class="ms-sticky-cta" id="msStickyCta" aria-label="طلب سريع">
+  <div class="ms-sticky-info">
+    <small id="msStickyLabel">NFLX · ابتداءً من</small>
+    <strong id="msStickyPrice">500 DA</strong>
+  </div>
+  <button type="button" class="ms-sticky-btn" id="msStickyBtn">اطلب الآن</button>
+</div>
+<script>
+(function(){
+  const bar = document.getElementById("msStickyCta");
+  const lbl = document.getElementById("msStickyLabel");
+  const prc = document.getElementById("msStickyPrice");
+  const btn = document.getElementById("msStickyBtn");
+  if (!bar) return;
+
+  function syncSticky() {
+    const badge = Number(document.getElementById("cartBadge")?.textContent || 0);
+    const totalTxt = document.getElementById("cartTotal")?.firstChild?.textContent?.trim();
+    if (badge > 0 && totalTxt) {
+      lbl.textContent = "سلّتك (" + badge + ")";
+      prc.textContent = totalTxt;
+      btn.textContent = "إكمال الطلب ←";
+    } else {
+      lbl.textContent = "NFLX · ابتداءً من";
+      prc.textContent = "500 DA";
+      btn.textContent = "اطلب الآن";
+    }
+    const visible = window.scrollY > 360 || badge > 0;
+    bar.classList.toggle("show", visible);
+    document.body.classList.toggle("has-sticky", visible);
+  }
+
+  btn.addEventListener("click", () => {
+    const badge = Number(document.getElementById("cartBadge")?.textContent || 0);
+    if (badge > 0) {
+      document.getElementById("openCart")?.click();
+    } else {
+      const card = document.getElementById("service-netflix");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  window.addEventListener("scroll", syncSticky, { passive: true });
+  setInterval(syncSticky, 700);
+  syncSticky();
+})();
+</script>
 </body>
 </html>
