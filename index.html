@@ -4041,5 +4041,30 @@ body.modal-open .ms-sticky-cta{transform:translateY(110%)!important;pointer-even
   syncSticky();
 })();
 </script>
+  <style>.service-header{cursor:pointer}</style>
+<script>
+(function(){
+  const idToSlug={"netflix":"nflx","spotify":"spt","tod":"te-od","showflix":"show1001","gemini":"gm-ni","iptv-neo":"neo","prime":"prm-v","shahid":"sh-vip"};
+  function getSlug(id){
+    const s=String(id||"").toLowerCase();
+    for(const [k,v] of Object.entries(idToSlug)){if(s.includes(k))return v;}
+    return "";
+  }
+  document.addEventListener("click",function(e){
+    const qc=e.target.closest(".qc-card[data-qc-svc]");
+    if(qc){
+      const sl=getSlug(qc.getAttribute("data-qc-svc"));
+      if(sl){e.preventDefault();e.stopImmediatePropagation();location.href="/"+sl;}
+      return;
+    }
+    const hdr=e.target.closest(".service-card .service-header");
+    if(hdr){
+      const card=hdr.closest(".service-card");
+      const sl=getSlug(card&&card.getAttribute("data-service-id"));
+      if(sl){e.preventDefault();e.stopImmediatePropagation();location.href="/"+sl;}
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
