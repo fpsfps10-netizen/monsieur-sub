@@ -4091,5 +4091,29 @@ body.modal-open .ms-sticky-cta{transform:translateY(110%)!important;pointer-even
   .service-tag{grid-column:1 / -1!important;justify-self:start!important;margin:0!important}
 }
   </style>
+  <style>
+@media(max-width:640px){
+  .plan-option{padding:9px 8px!important;gap:6px!important;justify-content:center!important;min-height:0!important}
+  .plan-option .radio-dot{display:none!important}
+  .plan-option .icon{width:18px!important;height:18px!important;flex-shrink:0}
+  .plan-copy{text-align:center!important}
+  .plan-copy b{font-size:12px!important;line-height:1.25!important;display:block}
+}
+</style>
+<script>
+(function(){
+  const fixIcons=()=>{
+    document.querySelectorAll(".plan-option").forEach(btn=>{
+      const t=(btn.textContent||"").toLowerCase();
+      const use=btn.querySelector("use");
+      if(!use)return;
+      if(t.includes("tv")||t.includes("تلفاز")||t.includes("شاشة"))use.setAttribute("href","#i-tv");
+      else if(t.includes("téléphone")||t.includes("phone")||t.includes("pc")||t.includes("هاتف"))use.setAttribute("href","#i-phone");
+    });
+  };
+  fixIcons();
+  new MutationObserver(fixIcons).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
