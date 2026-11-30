@@ -535,6 +535,14 @@ main.wrap{position:relative;z-index:1}
 </script>
 </body>
   <style>
+.plan-btn{background:linear-gradient(160deg,#1a213d,#11162b)!important;border:1.5px solid rgba(255,255,255,.11)!important}
+.plan-btn .plan-sub{display:inline-block;width:fit-content;margin-top:3px;padding:2px 8px;border-radius:999px;background:rgba(147,197,253,.1);color:#93c5fd!important;font-weight:700}
+.plan-btn:last-child:nth-child(odd):not(.active){border-color:rgba(16,185,129,.4)!important;background:linear-gradient(145deg,rgba(16,185,129,.12),#11162b)!important}
+.plan-btn.active{border:2px solid var(--ac)!important;background:linear-gradient(145deg,var(--acs),rgba(18,24,48,.96))!important;box-shadow:0 8px 26px var(--acs),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.plan-btn.active::after{content:"✓";position:absolute;top:9px;left:10px;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.plan-btn.active:last-child:nth-child(odd)::after{position:static;margin-right:auto}
+  </style>
+  <style>
 .c-band{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
 .c-band::-webkit-scrollbar{display:none}
 .c-track{animation:none!important;transform:none!important}
