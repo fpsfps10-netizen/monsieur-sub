@@ -564,6 +564,17 @@ main.wrap{position:relative;z-index:1}
   new MutationObserver(updHint).observe($("stickyPrice"),{childList:true,characterData:true,subtree:true});
 })();
 </script>
+  <style>.field input:focus{border-color:#3b82f6!important;box-shadow:0 0 0 3px rgba(59,130,246,.22)}</style>
+<script>
+$("stickyCta").onclick=()=>{
+  if($("custName").value.trim()&&$("custPhone").value.trim()){
+    $("checkoutForm").requestSubmit();
+  }else{
+    $("order-form").scrollIntoView({behavior:"smooth",block:"start"});
+    setTimeout(()=>$("custName").focus({preventScroll:true}),450);
+  }
+};
+</script>
 </body>
   <style>
 .plan-btn{background:linear-gradient(160deg,#1a213d,#11162b)!important;border:1.5px solid rgba(255,255,255,.11)!important}
