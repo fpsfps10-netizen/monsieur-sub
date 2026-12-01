@@ -575,104 +575,109 @@ $("stickyCta").onclick=()=>{
   }
 };
 </script>
-  <style>
-.wa-ask{position:fixed;left:14px;bottom:88px;z-index:95;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(21,128,61,.45);font-family:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,padding .35s}
-.wa-ask:active{transform:scale(.96)}
-.wa-ask svg{width:20px;height:20px;flex-shrink:0;fill:currentColor}
-.wa-ask-t{max-width:190px;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease}
-.wa-ask.mini{padding:11px;gap:0}
-.wa-ask.mini .wa-ask-t{max-width:0;opacity:0}
-.wa-ask-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#4ade80;border:2px solid #090a0e;animation:waPulse 1.8s infinite}
-@keyframes waPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
-</style>
-<a id="waAskBtn" class="wa-ask" target="_blank" rel="noopener" aria-label="اسأل هل المنتج متوفر">
-  <span class="wa-ask-dot"></span>
-  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 19.9 5.2 18 5.2 16 5.2 10 10 5.2 16 5.2S26.8 10 26.8 16 22 26.6 16 26.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
-  <span class="wa-ask-t">اسأل هل المنتج متوفر</span>
-</a>
-<script>
-(function(){
-  const b=document.getElementById("waAskBtn");
-  if(!b)return;
-  const setUrl=()=>{
-    const h=document.querySelector("h1,.hero-title")?.textContent?.trim()||"هذا الاشتراك";
-    b.href=`https://wa.me/213555862000?text=${encodeURIComponent(`مرحباً Monsieur Sub، هل اشتراك "${h}" متوفر حالياً؟`)}`;
-  };
-  setUrl();
-  b.addEventListener("click",setUrl);
-  setTimeout(()=>b.classList.add("mini"),5000);
-})();
-</script>
-  <style>
-.pay-real-logo{height:24px;width:auto;max-width:52px;object-fit:contain;border-radius:6px;background:#fff;padding:2px 5px;flex-shrink:0}
-.pay-real-logo.nobg{background:transparent;padding:0;height:26px}
-.pm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#191a21;padding:5px;border-radius:14px;border:1px solid rgba(255,255,255,.1);margin:10px 0}
+<style>
+.pm-col1{grid-template-columns:1fr!important;gap:9px!important}
+[data-ptype]{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:54px!important;padding:10px 14px!important;border-radius:14px!important;border:2px solid transparent!important;text-align:right!important;opacity:.86;transition:.18s}
+[data-ptype].active,[data-ptype][aria-pressed="true"]{opacity:1!important;border-color:#fff!important;box-shadow:0 0 0 2px rgba(0,229,255,.45)!important;transform:scale(1.01)}
+[data-ptype]>:last-child{margin-inline-start:auto!important;background:rgba(0,0,0,.28)!important;color:#fff!important;padding:3px 9px!important;border-radius:999px!important;font-size:11px!important;white-space:nowrap!important}
+[data-pm="baridi"]{background:linear-gradient(135deg,#e5b842,#c89624)!important;color:#111827!important}
+[data-pm="ccp"]{background:linear-gradient(135deg,#1d5ca8,#14427a)!important;color:#fff!important}
+[data-pm="flexy"]{background:linear-gradient(135deg,#e11d48,#b91c1c)!important;color:#fff!important}
+[data-pm="binance"]{background:linear-gradient(135deg,#1e2028,#111318)!important;color:#fff!important;border-color:rgba(240,185,11,.55)!important}
+[data-pm="redot"]{background:linear-gradient(135deg,#dc2626,#991b1b)!important;color:#fff!important}
+[data-pm="cib"]{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important}
+.pay-real-logo{height:24px;width:auto;max-width:52px;object-fit:contain;border-radius:7px;background:#fff;padding:2px 6px;flex-shrink:0}
+.pay-real-logo.nobg{background:transparent;padding:0;height:30px;max-width:56px;border-radius:8px}
+.pm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#191a21;padding:5px;border-radius:14px;border:1px solid rgba(255,255,255,.1);margin:0 0 10px}
 .pm-tab{border:none;background:transparent;color:#a0a1ad;font-family:inherit;font-size:12.5px;font-weight:700;padding:9px 6px;border-radius:10px;cursor:pointer}
 .pm-tab.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
+.pm-hide{display:none!important}
 .pm-steps{margin:10px 0;padding:12px;border-radius:14px;background:#191a21;border:1px solid rgba(255,255,255,.14);font-size:12.5px;line-height:1.65;color:#d4d4dc}
 .pm-steps b{color:#00e5ff;display:block;margin-bottom:4px;font-size:13px}
 .pm-ref{width:100%;margin-top:8px;background:#121318;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 12px;color:#fff;font-family:inherit;font-size:12.5px;outline:none}
-.guar-box{margin:12px 0;padding:12px 14px;border-radius:14px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);font-size:12.5px;line-height:1.6;color:#d1fae5;display:flex;gap:10px;align-items:flex-start}
-.guar-box b{color:#4ade80;display:block;margin-bottom:2px;font-size:13px}
-.wa-ask{position:fixed;left:14px;bottom:88px;z-index:95;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(21,128,61,.45);font-family:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,padding .35s}
-.wa-ask svg{width:20px;height:20px;flex-shrink:0;fill:currentColor}
-.wa-ask-t{max-width:190px;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease}
-.wa-ask.mini{padding:11px;gap:0}
+.guar-box{margin:10px 0;padding:11px 13px;border-radius:14px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);font-size:12px;line-height:1.6;color:#d1fae5;display:flex;gap:9px;align-items:flex-start}
+.guar-box b{color:#4ade80;display:block;margin-bottom:2px;font-size:12.5px}
+.wa-ask{position:fixed;left:12px;bottom:84px;z-index:95;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(21,128,61,.45);font-family:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;transition:.2s}
+.wa-ask svg{width:19px;height:19px;flex-shrink:0;fill:currentColor}
+.wa-ask-t{max-width:180px;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease}
+.wa-ask.mini{padding:10px;gap:0}
 .wa-ask.mini .wa-ask-t{max-width:0;opacity:0}
-.wa-ask-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#4ade80;border:2px solid #090a0e;animation:waP 1.8s infinite}
+.wa-ask-dot{position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#4ade80;border:2px solid #090a0e;animation:waP 1.8s infinite}
 @keyframes waP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
 </style>
 <a id="waAskBtn" class="wa-ask" target="_blank" rel="noopener" aria-label="اسأل هل المنتج متوفر"><span class="wa-ask-dot"></span><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 19.9 5.2 18 5.2 16 5.2 10 10 5.2 16 5.2S26.8 10 26.8 16 22 26.6 16 26.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg><span class="wa-ask-t">اسأل هل المنتج متوفر</span></a>
 <script>
 (function(){
+  let mode="manual";
   const logos=[
-    {k:["baridimob","بريدي"],src:"/pay-baridimob.webp",cls:""},
-    {k:["flexy","فليكسي"],src:"/pay-flexy.webp",cls:""},
-    {k:["ccp","بريد الجزائر"],src:"/pay-ccp.webp",cls:""},
-    {k:["cib","الذهبية","edahabia","chargily"],src:"/pay-cib.png",cls:"nobg"},
-    {k:["binance","بايننس"],src:"/pay-binance.png",cls:"nobg"},
-    {k:["redot","ريدوت"],src:"/pay-redotpay.png",cls:"nobg"}
+    {k:["baridimob","بريدي"],src:"/pay-baridimob.webp",cls:"",pt:"manual",pm:"baridi"},
+    {k:["flexy","فليكسي"],src:"/pay-flexy.webp",cls:"",pt:"manual",pm:"flexy"},
+    {k:["ccp","بريد الجزائر"],src:"/pay-ccp.webp",cls:"",pt:"manual",pm:"ccp"},
+    {k:["cib","الذهبية","edahabia"],src:"/pay-cib.png",cls:"nobg",pt:"instant",pm:"cib"},
+    {k:["usdt","binance"],src:"/pay-binance.png",cls:"nobg",pt:"manual",pm:"binance",ren:"Binance Pay (ID)"},
+    {k:["visa","mastercard","redot"],src:"/pay-redotpay.png",cls:"nobg",pt:"manual",pm:"redot",ren:"RedotPay (ID)"}
   ];
   const steps={
     baridi:"<b>خطوات الدفع عبر BaridiMob</b>1. انسخ رقم RIP وحوّل المبلغ.<br>2. اضغط اطلب الآن وأرسل صورة الوصل في واتساب.",
-    ccp:"<b>خطوات الدفع عبر بريد الجزائر (CCP)</b>1. قم بالتحويل البريدي واحتفظ بالوصل.<br>2. اضغط اطلب الآن وأرسل صورة الوصل في واتساب.",
+    ccp:"<b>خطوات الدفع عبر CCP</b>1. قم بالتحويل البريدي واحتفظ بالوصل.<br>2. اضغط اطلب الآن وأرسل صورة الوصل في واتساب.",
     flexy:"<b>خطوات الدفع عبر Flexy (+20%)</b>1. اضغط اطلب الآن للحصول على رقم الفليكسي.<br>2. حوّل الرصيد وسيتم التفعيل فوراً.",
-    binance:"<b>خطوات الدفع عبر Binance ID</b>1. اضغط اطلب الآن للحصول على Binance Pay ID.<br>2. حوّل المبلغ بالـ USDT بدون عمولة شبكة وأرسل لقطة شاشة في واتساب.",
-    redot:"<b>خطوات الدفع عبر RedotPay ID</b>1. اضغط اطلب الآن للحصول على RedotPay ID.<br>2. حوّل المبلغ بالـ USDT وأرسل لقطة شاشة في واتساب.",
-    cib:"<b>الدفع الفوري (الذهبية / CIB)</b>دفع إلكتروني مباشر وآمن 100% بدون أي رسوم إضافية."
+    binance:"<b>خطوات الدفع عبر Binance Pay (ID)</b>1. اضغط اطلب الآن للحصول على Binance ID.<br>2. حوّل المبلغ بالـ USDT بدون عمولة وأرسل لقطة شاشة في واتساب.",
+    redot:"<b>خطوات الدفع عبر RedotPay (ID)</b>1. اضغط اطلب الآن للحصول على RedotPay ID.<br>2. حوّل المبلغ بالـ USDT وأرسل لقطة شاشة في واتساب.",
+    cib:"<b>⚡ الدفع الفوري (الذهبية / CIB)</b>دفع إلكتروني مباشر وآمن 100% بدون أي رسوم إضافية."
+  };
+  const syncMode=()=>{
+    document.querySelectorAll("[data-ptype]").forEach(el=>el.classList.toggle("pm-hide",el.dataset.ptype!==mode));
+    document.querySelectorAll(".pm-tab").forEach(t=>t.classList.toggle("active",t.dataset.m===mode));
   };
   const apply=()=>{
     document.querySelectorAll("button,[role='button'],.pay-opt,.pay-card,.pm-btn").forEach(el=>{
-      if(el.dataset.rl)return;
       const t=(el.textContent||"").toLowerCase();
       const m=logos.find(l=>l.k.some(w=>t.includes(w)));
-      if(!m)return;
-      el.dataset.rl="1";
+      if(!m||el.dataset.rl)return;
+      el.dataset.rl="1";el.dataset.ptype=m.pt;el.dataset.pm=m.pm;
+      if(m.ren){
+        el.querySelectorAll("b,strong,span,div").forEach(n=>{
+          if(n.children.length===0&&/usdt|visa|mastercard/i.test(n.textContent))n.textContent=m.ren;
+        });
+      }
       const ic=el.querySelector("svg,.pay-ico,.pm-ico");
       const img=document.createElement("img");
       img.src=m.src;img.alt="";img.className="pay-real-logo "+m.cls;
       if(ic)ic.replaceWith(img);else el.prepend(img);
       el.addEventListener("click",()=>{
         const sb=document.getElementById("pmStepsBox");
-        if(!sb)return;
-        const key=t.includes("binance")||t.includes("بايننس")?"binance":t.includes("redot")||t.includes("ريدوت")?"redot":t.includes("flexy")||t.includes("فليكسي")?"flexy":t.includes("ccp")||t.includes("بريد")?"ccp":t.includes("cib")||t.includes("الذهبية")?"cib":"baridi";
-        sb.querySelector(".pm-st-txt").innerHTML=steps[key];
+        if(sb)sb.querySelector(".pm-st-txt").innerHTML=steps[m.pm];
       });
     });
+    const grid=document.querySelector("[data-rl]")?.parentElement;
+    if(grid){
+      grid.classList.add("pm-col1");
+      if(!document.getElementById("pmTabsBar")){
+        const tabs=document.createElement("div");
+        tabs.id="pmTabsBar";tabs.className="pm-tabs";
+        tabs.innerHTML='<button type="button" class="pm-tab active" data-m="manual">✋ دفع يدوي</button><button type="button" class="pm-tab" data-m="instant">⚡ دفع فوري (الذهبية / CIB)</button>';
+        grid.insertAdjacentElement("beforebegin",tabs);
+        tabs.querySelectorAll(".pm-tab").forEach(tb=>{
+          tb.addEventListener("click",()=>{
+            mode=tb.dataset.m;syncMode();
+            const first=document.querySelector(`[data-ptype="${mode}"]`);
+            if(first)first.click();
+          });
+        });
+        const box=document.createElement("div");
+        box.id="pmStepsBox";box.className="pm-steps";
+        box.innerHTML=`<div class="pm-st-txt">${steps.baridi}</div><input class="pm-ref" type="text" placeholder="مرجع الدفع أو ملاحظة (اختياري)...">`;
+        const g=document.createElement("div");
+        g.className="guar-box";
+        g.innerHTML='<span>🛡️</span><div><b>ضمان كامل طوال مدة الاشتراك</b>تفعيل رسمي وسريع عبر واتساب، مع دعم وتعويض فوري طيلة المدة عند اتباع التعليمات.</div>';
+        grid.insertAdjacentElement("afterend",g);
+        grid.insertAdjacentElement("afterend",box);
+      }
+    }
+    syncMode();
   };
   apply();
   new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
-  const sub=document.querySelector("#submitBtn,.submit-btn,button[type='submit']");
-  if(sub&&!document.getElementById("pmStepsBox")){
-    const box=document.createElement("div");
-    box.id="pmStepsBox";box.className="pm-steps";
-    box.innerHTML=`<div class="pm-st-txt">${steps.baridi}</div><input class="pm-ref" type="text" placeholder="مرجع الدفع أو ملاحظة (اختياري)...">`;
-    sub.parentNode.insertBefore(box,sub);
-    const g=document.createElement("div");
-    g.className="guar-box";
-    g.innerHTML='<span>🛡️</span><div><b>ضمان كامل طوال مدة الاشتراك</b>تفعيل رسمي وسريع عبر واتساب، مع دعم وتعويض فوري طيلة المدة عند اتباع التعليمات.</div>';
-    sub.parentNode.insertBefore(g,sub);
-  }
   const b=document.getElementById("waAskBtn");
   if(b){
     const setUrl=()=>{
@@ -680,7 +685,7 @@ $("stickyCta").onclick=()=>{
       b.href=`https://wa.me/213555862000?text=${encodeURIComponent(`مرحباً Monsieur Sub، هل اشتراك "${h}" متوفر حالياً؟`)}`;
     };
     setUrl();b.addEventListener("click",setUrl);
-    setTimeout(()=>b.classList.add("mini"),5000);
+    setTimeout(()=>b.classList.add("mini"),3500);
   }
 })();
 </script>
