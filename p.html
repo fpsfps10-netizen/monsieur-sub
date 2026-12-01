@@ -677,6 +677,10 @@ $("stickyCta").onclick=()=>{
         g.className="guar-box";
         g.innerHTML='<span>🛡️</span><div><b>ضمان كامل طوال مدة الاشتراك</b>تفعيل رسمي وسريع عبر واتساب، مع دعم وتعويض فوري طيلة المدة عند اتباع التعليمات.</div>';
         grid.insertAdjacentElement("afterend",g);
+      ["custName","custPhone","custNote"].forEach(id=>{
+  const f=document.getElementById(id)?.closest(".field")||document.getElementById(id)?.parentElement;
+  if(f)tabs.insertAdjacentElement("beforebegin",f);
+});
       }
     }
     syncMode();
