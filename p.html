@@ -575,6 +575,34 @@ $("stickyCta").onclick=()=>{
   }
 };
 </script>
+  <style>
+.wa-ask{position:fixed;left:14px;bottom:88px;z-index:95;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(21,128,61,.45);font-family:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,padding .35s}
+.wa-ask:active{transform:scale(.96)}
+.wa-ask svg{width:20px;height:20px;flex-shrink:0;fill:currentColor}
+.wa-ask-t{max-width:190px;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease}
+.wa-ask.mini{padding:11px;gap:0}
+.wa-ask.mini .wa-ask-t{max-width:0;opacity:0}
+.wa-ask-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#4ade80;border:2px solid #090a0e;animation:waPulse 1.8s infinite}
+@keyframes waPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+</style>
+<a id="waAskBtn" class="wa-ask" target="_blank" rel="noopener" aria-label="اسأل هل المنتج متوفر">
+  <span class="wa-ask-dot"></span>
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 19.9 5.2 18 5.2 16 5.2 10 10 5.2 16 5.2S26.8 10 26.8 16 22 26.6 16 26.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+  <span class="wa-ask-t">اسأل هل المنتج متوفر</span>
+</a>
+<script>
+(function(){
+  const b=document.getElementById("waAskBtn");
+  if(!b)return;
+  const setUrl=()=>{
+    const h=document.querySelector("h1,.hero-title")?.textContent?.trim()||"هذا الاشتراك";
+    b.href=`https://wa.me/213555862000?text=${encodeURIComponent(`مرحباً Monsieur Sub، هل اشتراك "${h}" متوفر حالياً؟`)}`;
+  };
+  setUrl();
+  b.addEventListener("click",setUrl);
+  setTimeout(()=>b.classList.add("mini"),5000);
+})();
+</script>
 </body>
   <style>
 .plan-btn{background:linear-gradient(160deg,#1a213d,#11162b)!important;border:1.5px solid rgba(255,255,255,.11)!important}
