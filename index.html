@@ -418,5 +418,22 @@ async function syncLivePrices(){
 }
 pickPopular();renderV();renderP();upd();syncLivePrices();
 </script>
+  <script>
+(function(){
+  const sh=`<svg viewBox="0 0 48 48" style="width:28px;height:28px"><rect x="4" y="4" width="40" height="40" rx="12" fill="#10b98122"/><path d="M18 15l16 9-16 9V15z" fill="#34d399"/><circle cx="35" cy="14" r="3" fill="#fbbf24"/></svg>`;
+  const pr=`<svg viewBox="0 0 48 48" style="width:28px;height:28px"><text x="24" y="24" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="13">prime</text><path d="M11 31 Q24 39 37 31" stroke="#00a8e1" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  const brandIcons=()=>{
+    document.querySelectorAll(".service-card,.qc-card").forEach(el=>{
+      const txt=(el.textContent||"").toLowerCase();
+      const box=el.querySelector(".service-logo,.qc-logo");
+      if(!box||box.dataset.customLogo)return;
+      if(txt.includes("shahid")){box.innerHTML=sh;box.dataset.customLogo="1";}
+      else if(txt.includes("prime")){box.innerHTML=pr;box.dataset.customLogo="1";}
+    });
+  };
+  brandIcons();
+  new MutationObserver(brandIcons).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html> 
