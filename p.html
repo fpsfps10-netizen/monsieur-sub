@@ -635,7 +635,12 @@ $("stickyCta").onclick=()=>{
     if(!sb||!el)return;
     sb.querySelector(".pm-st-txt").innerHTML=steps[pm];
     el.insertAdjacentElement("afterend",sb);
-  };
+  let rb=[...document.querySelectorAll("button")].find(x=>x.textContent.includes("RIP"))?.parentElement;
+if(rb&&!rb.textContent.includes("00799999"))rb=rb.parentElement;
+if(rb){
+  if(!sb.contains(rb))sb.querySelector(".pm-ref").insertAdjacentElement("beforebegin",rb);
+  rb.style.display=pm==="baridi"?"":"none";
+}};
   const apply=()=>{
     document.querySelectorAll("button,[role='button'],.pay-opt,.pay-card,.pm-btn").forEach(el=>{
       if(el.classList.contains("pm-tab")||el.dataset.rl)return;
@@ -674,6 +679,7 @@ $("stickyCta").onclick=()=>{
         box.innerHTML=`<div class="pm-st-txt">${steps.baridi}</div><input class="pm-ref" type="text" placeholder="مرجع الدفع أو ملاحظة (اختياري)...">`;
         const firstM=document.querySelector('[data-ptype="manual"]');
         if(firstM)firstM.insertAdjacentElement("afterend",box);else grid.insertAdjacentElement("afterend",box);
+        if(firstM)showUnder(firstM,"baridi");
         const g=document.createElement("div");
         g.className="guar-box";
         g.innerHTML='<span>🛡️</span><div><b>ضمان كامل طوال مدة الاشتراك</b>تفعيل رسمي وسريع عبر واتساب، مع دعم وتعويض فوري طيلة المدة عند اتباع التعليمات.</div>';
